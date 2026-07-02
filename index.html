@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHSAT Reading Comprehension — Study & Practice</title>
+<style>
+  :root{
+    --ink:#1a2332;
+    --paper:#faf8f4;
+    --paper-2:#f2efe8;
+    --rule:#d8d2c4;
+    --accent:#2f5d50;      /* deep pine */
+    --accent-2:#b3552f;    /* burnt sienna, used sparingly */
+    --gold:#a3833a;
+    --correct:#2f5d50;
+    --wrong:#a3402f;
+    --mono: 'IBM Plex Mono', 'Courier New', monospace;
+    --serif: 'Source Serif 4','Iowan Old Style', 'Georgia', serif;
+    --sans: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#d9cdb0;}
+
+  /* ============ APP SHELL ============ */
+  #app{min-height:100vh;display:flex;flex-direction:column;}
+
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:var(--ink);
+    color:var(--paper);
+    display:flex;align-items:center;
+    padding:0 20px;
+    height:56px;
+    gap:18px;
+    border-bottom:3px solid var(--gold);
+  }
+  .brand{
+    font-family:var(--mono);
+    font-weight:700;
+    letter-spacing:0.06em;
+    font-size:13px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .brand .dot{width:8px;height:8px;background:var(--gold);border-radius:50%;display:inline-block;}
+  .nav-tabs{display:flex;gap:4px;margin-left:auto;}
+  .nav-tab{
+    background:transparent;border:1px solid transparent;color:#cfc9bd;
+    font-family:var(--sans);font-size:13px;font-weight:600;
+    padding:8px 14px;border-radius:6px;cursor:pointer;
+    transition:background .15s, color .15s;
+  }
+  .nav-tab:hover{background:rgba(255,255,255,.08);color:#fff;}
+  .nav-tab.active{background:var(--paper);color:var(--ink);}
+
+  .view{display:none;flex:1;min-height:0;}
+  .view.active{display:flex;flex-direction:column;flex:1;min-height:0;}
+
+  /* ============ HOME ============ */
+  #view-home{align-items:center;}
+  .home-wrap{
+    max-width:920px;margin:0 auto;padding:64px 24px 40px;
+    width:100%;
+  }
+  .home-eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--accent-2);font-weight:700;
+    margin-bottom:14px;
+  }
+  .home-title{
+    font-family:var(--serif);font-size:44px;line-height:1.08;
+    margin:0 0 18px;font-weight:600;
+  }
+  .home-title em{font-style:italic;color:var(--accent);}
+  .home-sub{
+    font-size:17px;color:#4a4438;max-width:640px;margin:0 0 44px;
+  }
+  .home-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media (max-width:720px){.home-cards{grid-template-columns:1fr;}}
+  .home-card{
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    border-radius:2px;
+    padding:28px;
+    cursor:pointer;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s;
+    position:relative;
+    overflow:hidden;
+  }
+  .home-card::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent);
+    transform:scaleY(0);transform-origin:top;transition:transform .25s ease;
+  }
+  .home-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(26,35,50,.35);border-color:var(--accent);}
+  .home-card:hover::before{transform:scaleY(1);}
+  .home-card-num{font-family:var(--mono);font-size:12px;color:var(--gold);font-weight:700;letter-spacing:.1em;}
+  .home-card h3{font-family:var(--serif);font-size:24px;margin:10px 0 8px;font-weight:600;}
+  .home-card p{font-size:14px;color:#5b5548;margin:0 0 16px;}
+  .home-card .cta{font-size:13px;font-weight:700;color:var(--accent);font-family:var(--mono);}
+  .home-stats{
+    display:flex;gap:28px;margin-top:44px;padding-top:28px;border-top:1px solid var(--rule);
+  }
+  .home-stat b{display:block;font-family:var(--serif);font-size:28px;color:var(--ink);}
+  .home-stat span{font-size:12px;color:#847c6a;text-transform:uppercase;letter-spacing:.08em;font-family:var(--mono);}
+
+  /* ============ LESSON VIEW ============ */
+  #view-lesson{flex-direction:row;}
+  .lesson-toc{
+    width:280px;flex-shrink:0;
+    background:var(--paper-2);
+    border-right:1px solid var(--rule);
+    overflow-y:auto;
+    padding:20px 0;
+  }
+  .toc-title{
+    font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;
+    color:#8b826d;padding:0 20px 12px;font-weight:700;
+  }
+  .toc-item{
+    display:flex;gap:10px;align-items:flex-start;
+    padding:10px 20px;cursor:pointer;
+    border-left:3px solid transparent;
+    font-size:13.5px;color:#4a4438;
+    transition:background .12s, border-color .12s;
+  }
+  .toc-item:hover{background:#ece6d9;}
+  .toc-item.active{
+    border-left-color:var(--accent);
+    background:#ece6d9;
+    color:var(--ink);font-weight:700;
+  }
+  .toc-num{
+    font-family:var(--mono);font-size:11px;color:var(--gold);flex-shrink:0;padding-top:1px;
+    min-width:20px;
+  }
+  .toc-section-label{
+    padding:16px 20px 6px;font-family:var(--mono);font-size:10.5px;
+    color:var(--accent-2);text-transform:uppercase;letter-spacing:.1em;font-weight:700;
+  }
+
+  .lesson-main{
+    flex:1;min-width:0;display:flex;flex-direction:column;overflow-y:auto;
+  }
+  .lesson-scroll{max-width:760px;margin:0 auto;padding:48px 40px 40px;width:100%;}
+  .lesson-crumb{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;font-weight:700;}
+  .lesson-heading{font-family:var(--serif);font-size:32px;font-weight:600;margin:0 0 6px;line-height:1.15;}
+  .lesson-sub{color:#6d6656;font-size:14.5px;margin:0 0 32px;}
+  .lesson-body{font-size:16px;color:#2c2820;}
+  .lesson-body p{margin:0 0 18px;}
+  .lesson-body ol,.lesson-body ul{margin:0 0 20px;padding-left:22px;}
+  .lesson-body li{margin-bottom:12px;}
+  .lesson-body strong{color:var(--ink);font-weight:700;}
+  .lesson-body em.term{font-style:italic;color:var(--accent);font-weight:600;}
+
+  .callout{
+    background:#eef2ec;
+    border-left:4px solid var(--accent);
+    padding:16px 20px;
+    margin:24px 0;
+    border-radius:0 3px 3px 0;
+    font-size:15px;
+  }
+  .callout-title{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:700;margin-bottom:6px;}
+
+  .passage-block{
+    background:var(--paper-2);
+    border:1px solid var(--rule);
+    padding:20px 24px;
+    margin:20px 0;
+    font-family:var(--serif);
+    font-size:15.5px;
+    line-height:1.65;
+    border-radius:2px;
+  }
+  .passage-block.poem{font-style:italic;}
+  .passage-block .attribution{
+    font-family:var(--sans);font-style:normal;font-size:12.5px;color:#83795f;
+    margin-top:10px;text-align:right;
+  }
+  .passage-block b.hl{background:#f3e2c9;padding:0 2px;font-weight:700;}
+
+  .mini-mcq{
+    border:1px solid var(--rule);
+    border-radius:3px;
+    padding:18px 20px;
+    margin:22px 0;
+    background:#fff;
+  }
+  .mini-mcq .q-stem{font-weight:700;margin-bottom:12px;font-size:15px;}
+  .mini-choice{
+    display:flex;gap:10px;padding:8px 10px;border-radius:3px;font-size:14.5px;
+    cursor:pointer;border:1px solid transparent;
+  }
+  .mini-choice:hover{background:var(--paper-2);}
+  .mini-choice.picked{border-color:var(--accent);background:#eef2ec;}
+  .mini-choice.correct-reveal{border-color:var(--correct);background:#e4efe9;}
+  .mini-choice.wrong-reveal{border-color:var(--wrong);background:#f6e8e5;}
+  .mini-choice .letter{font-family:var(--mono);font-weight:700;color:var(--gold);}
+  .mini-explain{
+    margin-top:14px;padding:12px 14px;background:var(--paper-2);border-radius:3px;
+    font-size:13.5px;color:#4a4438;display:none;
+  }
+  .mini-explain.show{display:block;}
+
+  .lesson-nav{
+    display:flex;justify-content:space-between;align-items:center;
+    max-width:760px;margin:40px auto 0;padding:24px 40px 60px;
+    border-top:1px solid var(--rule);
+  }
+  .nav-btn{
+    font-family:var(--sans);font-weight:700;font-size:14px;
+    padding:11px 22px;border-radius:4px;border:1.5px solid var(--ink);
+    background:var(--ink);color:var(--paper);cursor:pointer;
+    display:flex;align-items:center;gap:8px;
+    transition:opacity .15s;
+  }
+  .nav-btn.secondary{background:transparent;color:var(--ink);}
+  .nav-btn:disabled{opacity:.25;cursor:not-allowed;}
+  .nav-btn:not(:disabled):hover{opacity:.85;}
+  .progress-track{
+    flex:1;height:3px;background:var(--rule);margin:0 24px;border-radius:2px;overflow:hidden;
+  }
+  .progress-fill{height:100%;background:var(--accent);transition:width .3s ease;}
+
+  /* ============ TEST VIEW ============ */
+  #view-test{flex-direction:column;}
+  .test-topbar{
+    background:#0f1720;color:#e8e4d8;
+    display:flex;align-items:center;padding:0 24px;height:50px;
+    font-family:var(--mono);font-size:13px;
+    border-bottom:1px solid #2a3441;
+    flex-shrink:0;
+  }
+  .test-topbar .qcount{font-weight:700;}
+  .test-topbar .timer{margin-left:auto;display:flex;align-items:center;gap:8px;color:#9fd8b8;}
+  .test-topbar .timer .dot{width:7px;height:7px;background:#9fd8b8;border-radius:50%;animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+  .test-progress-strip{
+    display:flex;gap:2px;height:5px;flex-shrink:0;background:#e5e0d3;
+  }
+  .test-progress-strip .seg{flex:1;background:#d8d2c4;}
+  .test-progress-strip .seg.done{background:var(--accent);}
+  .test-progress-strip .seg.current{background:var(--gold);}
+
+  .test-body{flex:1;display:flex;min-height:0;}
+  .test-passage-pane{
+    width:50%;border-right:2px solid var(--rule);
+    overflow-y:auto;background:#fff;
+    padding:36px 40px;
+    font-family:var(--serif);font-size:15.5px;line-height:1.7;
+  }
+  .test-passage-pane .p-title{font-family:var(--sans);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-2);margin-bottom:14px;}
+  .test-passage-pane .p-heading{font-size:22px;font-weight:700;margin:0 0 4px;}
+  .test-passage-pane .p-byline{font-family:var(--sans);font-size:13px;color:#847c6a;margin-bottom:22px;}
+  .test-passage-pane .ln{
+    color:#a89f8a;font-family:var(--mono);font-size:11px;user-select:none;
+    display:inline-block;width:28px;
+  }
+  .test-passage-pane p{margin:0 0 16px;}
+  .test-passage-pane.poem{font-style:italic;}
+  .test-passage-pane .poem-line{margin:0;padding:1px 0;}
+  .test-passage-pane .stanza-break{height:14px;}
+
+  .test-question-pane{
+    width:50%;overflow-y:auto;background:var(--paper);
+    padding:36px 40px;
+  }
+  .q-header{display:flex;align-items:baseline;gap:10px;margin-bottom:18px;}
+  .q-number-badge{
+    font-family:var(--mono);font-weight:800;font-size:15px;
+    background:var(--ink);color:var(--paper);
+    width:32px;height:32px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .q-type-tag{
+    font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;
+    color:var(--accent-2);font-weight:700;border:1px solid var(--accent-2);
+    padding:3px 8px;border-radius:20px;
+  }
+  .q-stem-main{font-size:16.5px;font-weight:600;margin:0 0 22px;line-height:1.5;}
+  .q-choices{display:flex;flex-direction:column;gap:10px;}
+  .q-choice{
+    display:flex;gap:12px;align-items:flex-start;
+    border:1.5px solid var(--rule);border-radius:4px;
+    padding:13px 16px;cursor:pointer;background:#fff;
+    transition:border-color .12s, background .12s;
+    font-size:15px;
+  }
+  .q-choice:hover{border-color:var(--accent);}
+  .q-choice.selected{border-color:var(--accent);background:#eef2ec;}
+  .q-choice .letter-box{
+    font-family:var(--mono);font-weight:800;font-size:13px;
+    width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ink);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .q-choice.selected .letter-box{background:var(--ink);color:var(--paper);}
+
+  .test-footer{
+    display:flex;align-items:center;gap:16px;
+    padding:14px 40px;border-top:1px solid var(--rule);
+    background:var(--paper-2);flex-shrink:0;
+  }
+  .test-footer .nav-btn{padding:10px 20px;}
+  .flag-btn{
+    margin-left:auto;font-family:var(--mono);font-size:12px;font-weight:700;
+    background:transparent;border:1.5px solid var(--gold);color:var(--gold);
+    padding:9px 16px;border-radius:4px;cursor:pointer;
+  }
+  .flag-btn.flagged{background:var(--gold);color:#fff;}
+  .q-jump{display:flex;gap:6px;flex-wrap:wrap;max-width:340px;}
+  .jump-dot{
+    width:26px;height:26px;border-radius:4px;border:1px solid var(--rule);
+    font-family:var(--mono);font-size:10.5px;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;background:#fff;color:#847c6a;
+  }
+  .jump-dot.answered{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .jump-dot.current{outline:2px solid var(--gold);outline-offset:1px;}
+  .jump-dot.flagged::after{content:"";}
+
+  /* ============ REPORT VIEW ============ */
+  #view-report{align-items:center;overflow-y:auto;}
+  .report-wrap{max-width:880px;margin:0 auto;padding:48px 24px 80px;width:100%;}
+  .report-score-card{
+    background:var(--ink);color:var(--paper);
+    border-radius:4px;padding:36px 40px;
+    display:flex;align-items:center;gap:36px;
+    margin-bottom:32px;
+  }
+  .score-ring{
+    width:120px;height:120px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;flex-direction:column;
+    flex-shrink:0;position:relative;
+  }
+  .score-ring svg{position:absolute;top:0;left:0;transform:rotate(-90deg);}
+  .score-ring b{font-family:var(--serif);font-size:30px;position:relative;}
+  .score-ring span{font-size:10px;font-family:var(--mono);color:#cfc9bd;position:relative;text-transform:uppercase;}
+  .report-headline h2{font-family:var(--serif);font-size:26px;margin:0 0 8px;font-weight:600;}
+  .report-headline p{margin:0;color:#cfc9bd;font-size:14.5px;}
+  .report-meta{display:flex;gap:28px;margin-top:14px;}
+  .report-meta div b{display:block;font-family:var(--serif);font-size:20px;}
+  .report-meta div span{font-size:10.5px;font-family:var(--mono);text-transform:uppercase;color:#a39c8a;}
+
+  .cat-breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:36px;}
+  .cat-card{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:18px 20px;}
+  .cat-card .cat-name{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent-2);font-weight:700;margin-bottom:8px;}
+  .cat-card .cat-frac{font-family:var(--serif);font-size:24px;font-weight:600;}
+  .cat-bar-track{height:6px;background:var(--paper-2);border-radius:3px;margin-top:10px;overflow:hidden;}
+  .cat-bar-fill{height:100%;background:var(--accent);}
+
+  .review-section h3{font-family:var(--serif);font-size:22px;margin:0 0 4px;}
+  .review-section .rs-sub{color:#847c6a;font-size:13.5px;margin-bottom:20px;}
+  .review-item{
+    border:1px solid var(--rule);border-radius:4px;margin-bottom:14px;
+    overflow:hidden;background:#fff;
+  }
+  .review-item-head{
+    display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;
+  }
+  .review-item-head .rq-num{font-family:var(--mono);font-weight:800;font-size:13px;color:#847c6a;width:26px;}
+  .review-item-head .rq-stem{flex:1;font-size:14.5px;font-weight:600;}
+  .status-pill{
+    font-family:var(--mono);font-size:10.5px;font-weight:700;text-transform:uppercase;
+    padding:4px 10px;border-radius:20px;flex-shrink:0;
+  }
+  .status-pill.correct{background:#e4efe9;color:var(--correct);}
+  .status-pill.incorrect{background:#f6e8e5;color:var(--wrong);}
+  .status-pill.skipped{background:#f0ede4;color:#8b826d;}
+  .review-item-body{
+    display:none;padding:0 18px 18px 56px;font-size:14px;
+  }
+  .review-item-body.open{display:block;}
+  .review-choice-row{display:flex;gap:8px;align-items:baseline;margin-bottom:6px;font-size:13.5px;}
+  .review-choice-row .l{font-family:var(--mono);font-weight:800;width:16px;}
+  .review-choice-row.your-wrong{color:var(--wrong);}
+  .review-choice-row.correct-answer{color:var(--correct);font-weight:700;}
+  .review-explain{
+    margin-top:10px;padding:12px 14px;background:var(--paper-2);border-radius:3px;
+    color:#3a3528;line-height:1.55;
+  }
+  .review-explain b{color:var(--ink);}
+
+  .report-actions{display:flex;gap:14px;margin-top:36px;}
+
+  /* small helpers */
+  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+  ::-webkit-scrollbar{width:10px;height:10px;}
+  ::-webkit-scrollbar-thumb{background:var(--rule);border-radius:6px;}
+  ::-webkit-scrollbar-track{background:transparent;}
+
+  @media (max-width:900px){
+    #view-test .test-body{flex-direction:column;}
+    .test-passage-pane,.test-question-pane{width:100%;}
+    .test-passage-pane{border-right:none;border-bottom:2px solid var(--rule);max-height:42vh;}
+    .lesson-toc{position:fixed;left:-280px;top:56px;bottom:0;transition:left .2s;z-index:40;}
+    .lesson-toc.open{left:0;}
+    .cat-breakdown{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span> SHSAT · READING COMP LAB</div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-view="home">Home</button>
+      <button class="nav-tab" data-view="lesson">Study Guide</button>
+      <button class="nav-tab" data-view="test">Practice Test</button>
+    </div>
+  </div>
+
+  <!-- ================= HOME ================= -->
+  <div id="view-home" class="view active">
+    <div class="home-wrap">
+      <div class="home-eyebrow">New York City SHSAT — Reading Comprehension</div>
+      <h1 class="home-title">Read the passage. <em>Find the line.</em><br>Trust the text.</h1>
+      <p class="home-sub">A two-part study system built from the official strategy chapter and its practice set: work through the annotated reasoning first, then sit a full-length, computer-based-style practice test with instant scoring and a line-by-line error review.</p>
+
+      <div class="home-cards">
+        <div class="home-card" data-goto="lesson">
+          <div class="home-card-num">PART ONE</div>
+          <h3>Study Guide</h3>
+          <p>Nine short lessons covering the three question types, process of elimination, and how test-makers actually build distractors — with a worked example after every idea.</p>
+          <div class="cta">Start reading →</div>
+        </div>
+        <div class="home-card" data-goto="test">
+          <div class="home-card-num">PART TWO</div>
+          <h3>Practice Test</h3>
+          <p>41 questions across 11 passages — prose, science, poetry, and fiction — in a simulated computer-testing layout: passage on the left, one question at a time on the right.</p>
+          <div class="cta">Begin test →</div>
+        </div>
+      </div>
+
+      <div class="home-stats">
+        <div class="home-stat"><b>9</b><span>Lessons</span></div>
+        <div class="home-stat"><b>41</b><span>Questions</span></div>
+        <div class="home-stat"><b>11</b><span>Passages</span></div>
+        <div class="home-stat"><b>3</b><span>Question types</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LESSON VIEW ================= -->
+  <div id="view-lesson" class="view">
+    <nav class="lesson-toc" id="lessonToc"></nav>
+    <main class="lesson-main">
+      <div class="lesson-scroll" id="lessonScroll"></div>
+      <div class="lesson-nav">
+        <button class="nav-btn secondary" id="lessonPrev">← Back</button>
+        <div class="progress-track"><div class="progress-fill" id="lessonProgressFill"></div></div>
+        <button class="nav-btn" id="lessonNext">Next →</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= TEST VIEW ================= -->
+  <div id="view-test" class="view">
+    <div class="test-topbar">
+      <span class="qcount" id="testQCount">Question 1 of 41</span>
+      <span class="timer"><span class="dot"></span><span id="testTimer">00:00</span> elapsed</span>
+    </div>
+    <div class="test-progress-strip" id="testProgressStrip"></div>
+    <div class="test-body">
+      <div class="test-passage-pane" id="testPassagePane"></div>
+      <div class="test-question-pane" id="testQuestionPane"></div>
+    </div>
+    <div class="test-footer">
+      <button class="nav-btn secondary" id="testPrev">← Previous</button>
+      <button class="nav-btn" id="testNext">Next →</button>
+      <div class="q-jump" id="testJump"></div>
+    </div>
+  </div>
+
+  <!-- ================= REPORT VIEW ================= -->
+  <div id="view-report" class="view">
+    <div class="report-wrap" id="reportWrap"></div>
+  </div>
+
+</div>
+
+<script>
+// ============================================================
+// LESSON DATA — Reading Comprehension Strategy Guide
+// 9 lessons, grouped into 3 sections
+// ============================================================
+const LESSONS = [
+
+// ---------- SECTION 1: READING THE PASSAGE ----------
+{
+  id: 1,
+  section: "Reading the Passage",
+  title: "General Strategy for Literature & Nonfiction",
+  sub: "Chapter 7 · Reading Comprehension",
+  body: `
+    <p>Remember: this is a <strong>timed test</strong>. You don't have the luxury of dwelling on any one detail — for example, working out exactly why a passage about zebra stripes matters. Your job is to get a working sense of what the passage is about, quickly, so you can move on to the six to ten questions that follow it.</p>
+    <p>Here is a five-step approach to reading any literature or nonfiction passage on test day:</p>
+    <ol>
+      <li><strong>Find the topic in paragraph one.</strong> As you read the opening paragraph, ask: <em class="term">"What is the topic of this passage?"</em> The topic should be nameable in a word or short phrase.</li>
+      <li><strong>Track the author's angle.</strong> As you keep reading, ask: <em class="term">"What does the author want to say about the topic?"</em> Topic and angle together give you the main idea.</li>
+      <li><strong>Underline as you go.</strong> Mark strange or technical words, names, key ideas, or anything confusing. This builds a map, so you can relocate information fast when a question sends you back into the text.</li>
+      <li><strong>Don't get stuck.</strong> If a part doesn't make sense, don't reread it in a loop. You may not even need it. If a question does ask about that part, let the answer choices help you decode it.</li>
+      <li><strong>Let the questions guide your rereading.</strong> The questions themselves are a map for a second, targeted pass through the passage.</li>
+    </ol>
+    <div class="callout">
+      <div class="callout-title">Why this matters</div>
+      Most points on this section aren't lost from misunderstanding literature — they're lost to the clock. A student who reads for topic + angle in 60–90 seconds and saves the deep thinking for question time will out-score a student who reads every word with equal care.
+    </div>
+  `
+},
+
+{
+  id: 2,
+  section: "Reading the Passage",
+  title: "Reading Poetry: Turn Lines into Sentences",
+  sub: "Chapter 7 · Reading Comprehension",
+  body: `
+    <p>Poetry trips students up for one main reason: word order. A line break isn't a period, and inverted phrasing ("A twitching body quivering in space") can obscure a perfectly ordinary sentence. The fix is simple — <em class="term">read from capital letter to period</em>, ignoring the line breaks, as if the poem were written out in paragraph form.</p>
+    <div class="passage-block poem">
+      <strong>I Know My Soul</strong><br>
+      I plucked my soul out of its secret place,<br>
+      And held it to the mirror of my eye,<br>
+      To see it like a star against the sky,<br>
+      A twitching body quivering in space,<br>
+      A spark of passion shining on my face.<br>
+      And I explored it to determine why<br>
+      This awful key to my infinity<br>
+      Conspires to rob me of sweet joy and grace.<br>
+      And if the sign may not be fully read,<br>
+      If I can comprehend but not control,<br>
+      I need not gloom my days with futile dread,<br>
+      Because I see a part and not the whole.<br>
+      Contemplating the strange, I'm comforted<br>
+      By this narcotic thought: I know my soul.
+      <div class="attribution">— Claude McKay</div>
+    </div>
+    <p>Now the same poem, regrouped into its four actual sentences:</p>
+    <div class="passage-block">
+      1. I plucked my soul out of its secret place, and held it to the mirror of my eye, to see it like a star against the sky, a twitching body quivering in space, a spark of passion shining on my face.<br><br>
+      2. And I explored it to determine why this awful key to my infinity conspires to rob me of sweet joy and grace.<br><br>
+      3. And if the sign may not be fully read, if I can comprehend but not control, I need not gloom my days with futile dread, because I see a part and not the whole.<br><br>
+      4. Contemplating the strange, I'm comforted by this narcotic thought: I know my soul.
+    </div>
+    <p>Read this way, the shape of the poem snaps into focus. Sentence 1 says the speaker examined his own soul. Sentence 2 says that examining it revealed a problem. Sentence 3 is the turn: the speaker admits his understanding is incomplete, but decides that's not a reason to be afraid — he only sees <em>a part</em>, not the whole. Sentence 4 lands on the speaker's odd comfort in that partial, "narcotic" self-knowledge.</p>
+    <div class="callout">
+      <div class="callout-title">Takeaway</div>
+      Paraphrasing a poem sentence-by-sentence — not line-by-line — is almost always enough to answer the questions that follow it.
+    </div>
+  `
+},
+
+// ---------- SECTION 2: THE THREE QUESTION TYPES ----------
+{
+  id: 3,
+  section: "The Three Question Types",
+  title: "Global, Evidence-Based, and Structural Questions",
+  sub: "Chapter 7 · Types of Questions",
+  body: `
+    <p>Every reading comprehension question on the SHSAT falls into one of three categories. Learning to recognize which type you're facing tells you exactly where to look for the answer.</p>
+    <ol>
+      <li>
+        <strong>Global Questions</strong> — ask about the <em class="term">main idea</em> or <em class="term">primary purpose</em> of the whole passage. Stems look like <em>"The primary purpose,"</em> <em>"The central idea,"</em> or <em>"The author would most likely agree."</em> Sometimes the right answer isn't a great fit — it's just the <em>least wrong</em> option.
+      </li>
+      <li>
+        <strong>Evidence-Based Questions</strong> — ask about a <em class="term">detail</em> stated in the passage. The answer comes straight from the text — nothing you infer, nothing from outside knowledge.
+      </li>
+      <li>
+        <strong>Structural Questions</strong> — ask about the <em class="term">tone or structure</em> of a passage or sentence. These are less about what the passage says and more about what a given part is <em>doing</em>.
+      </li>
+    </ol>
+    <div class="callout">
+      <div class="callout-title">Rule of thumb</div>
+      If a question stem quotes a specific line, it's usually Evidence-Based or Structural. If it asks about the passage "as a whole," it's Global — and Global questions are almost always best answered <em>last</em>, after you've already worked through the details.
+    </div>
+  `
+},
+
+{
+  id: 4,
+  section: "The Three Question Types",
+  title: "Process of Elimination & Global Questions",
+  sub: "Chapter 7 · Approaches to Questions",
+  body: `
+    <p>Eliminating wrong answers is not a backup plan — it is the main strategy. Before you go hunting for the "right" answer, always look to cross off at least <strong>two</strong> choices first. Wrong answers are designed to look plausible, so the more you can compare against each other, the easier the real difference becomes to see.</p>
+    <p>For a <em class="term">Global</em> question specifically:</p>
+    <ol>
+      <li>Read all four choices and eliminate the <em>worst</em> one first — the one that's clearly off-topic, too narrow, or contradicted by the text.</li>
+      <li>Look at the remaining three and eliminate one more.</li>
+      <li>Compare the final two and pick whichever one best captures the passage as a whole — not just one paragraph of it.</li>
+    </ol>
+    <div class="callout">
+      <div class="callout-title">Why save Global for last</div>
+      Unless you already have a rock-solid sense of the entire passage, Global questions are safer to answer <em>after</em> you've worked through the Evidence-Based and Structural questions on that same passage. Wrestling with the details first often sharpens your read on the big picture — and even when you do understand the passage well, your own phrasing of "what it's about" may not be one of the four options, so elimination matters more than instinct here.
+    </div>
+  `
+},
+
+// ---------- SECTION 3: EVIDENCE-BASED QUESTIONS ----------
+{
+  id: 5,
+  section: "Evidence-Based Questions",
+  title: "How a Question Gets Built",
+  sub: "Chapter 7 · Reverse-Engineering the Test",
+  body: `
+    <p>The fastest way to master Evidence-Based questions is to understand how the test-makers construct them. Here's the raw text they start with:</p>
+    <div class="passage-block">
+      Cosmic radiation comes from extremely energetic particles from the sun and stars that enter Earth's atmosphere. Some particles make it to the ground, while others interact with the atmosphere to create different types of radiation. Radiation levels increase as you get closer to the source, so the amount of cosmic radiation generally increases with elevation. <b class="hl">The higher the altitude, the higher the dose. That is why those living in Denver, Colorado, receive a higher annual radiation dose from cosmic radiation than someone living at sea level.</b>
+    </div>
+    <p>Step one: the test-maker picks a line (bolded above) to build a question around. Step two: they write a stem and the correct answer, lifted almost directly from that line.</p>
+    <div class="mini-mcq" data-mini="denver">
+      <div class="q-stem">The higher annual radiation in Denver is caused by</div>
+      <div class="choice" data-letter="A">energetic particles coming from Earth's atmosphere.</div>
+      <div class="choice" data-letter="B">radiation levels that increase as you get closer to sea level.</div>
+      <div class="choice" data-letter="C">particles that are closer to the ground.</div>
+      <div class="choice" data-letter="D">higher altitudes.</div>
+      <div class="mini-explain"></div>
+    </div>
+    <p>Step three — and this is the part worth studying — the test-maker writes three <em class="term">distractors</em> that each borrow real words from elsewhere in the passage, but twist the meaning. Open the next lesson to see exactly how each wrong choice was built, and why it fails.</p>
+  `,
+  miniQuiz: {
+    key: "denver",
+    correct: "D",
+    explain: "The bolded sentence says directly: <b>the higher the altitude, the higher the dose.</b> Denver's higher radiation is explained by its higher altitude — that's choice D. The other three choices reuse real phrases from the passage but attach them to the wrong cause."
+  }
+},
+
+{
+  id: 6,
+  section: "Evidence-Based Questions",
+  title: "Why the Wrong Answers Feel Right",
+  sub: "Chapter 7 · Anatomy of a Distractor",
+  body: `
+    <p>Distractors aren't random — they're built from real language in the passage, redirected to say something the passage doesn't actually say. Take apart the three wrong choices from the Denver question:</p>
+    <div class="passage-block">
+      Cosmic radiation comes from extremely energetic particles from the sun and stars that enter Earth's atmosphere...
+    </div>
+    <p><strong>Choice A</strong> ("energetic particles coming from Earth's atmosphere") borrows the phrases <em>energetic particles</em> and <em>Earth's atmosphere</em> — but the passage says the particles come <em>from the sun and stars</em>, not from Earth's atmosphere. The atmosphere is where they interact, not their source.</p>
+    <div class="passage-block">
+      Radiation levels increase as you get closer to <b class="hl">the source</b>, so the amount of cosmic radiation generally increases with elevation.
+    </div>
+    <p><strong>Choice B</strong> swaps <em>the source</em> for <em>sea level</em> — the exact opposite. The source (the higher altitude) is where radiation is stronger, not sea level.</p>
+    <div class="passage-block">
+      Some particles make it to the ground, while others interact with the atmosphere to create different types of radiation...
+    </div>
+    <p><strong>Choice C</strong> lifts "particles that make it to the ground," but that detail explains where <em>some</em> particles end up, not why Denver's radiation dose is higher.</p>
+    <div class="callout">
+      <div class="callout-title">The skill you're building</div>
+      Every time you eliminate a choice, name <em>which words it borrowed</em> and <em>what it changed</em>. That habit is what separates "sounds familiar" from "is actually correct" — and it's exactly what the test is measuring.
+    </div>
+  `
+},
+
+{
+  id: 7,
+  section: "Evidence-Based Questions",
+  title: "A Second Worked Example",
+  sub: "Chapter 7 · Practice the Pattern",
+  body: `
+    <p>Here's another passage and question, so you can apply the elimination habit yourself before checking the explanation.</p>
+    <div class="passage-block">
+      Life on Earth is protected from the full impact of solar and cosmic radiation by the magnetic fields that surround the Earth and by the Earth's atmosphere. The Earth also has radiation belts caused by its magnetic field. The inner radiation belt, or Van Allen Belt, consists of ionizing radiation in the form of very energetic protons — by-products of collisions between galactic cosmic radiation (GCR) and atoms of Earth's atmosphere. The outer radiation belts contain protons and electrons. As we travel farther from Earth's protective shields, we are exposed to the full radiation spectrum and its damaging effects.
+    </div>
+    <div class="mini-mcq" data-mini="vanallen">
+      <div class="q-stem">Which sentence best shows that maintaining a strong magnetic field is important to life on Earth?</div>
+      <div class="choice" data-letter="A">"Life on Earth is protected from the full impact of solar and cosmic radiation by the magnetic fields that surround the Earth and by the Earth's atmosphere."</div>
+      <div class="choice" data-letter="B">"The Earth also has radiation belts caused by its magnetic field."</div>
+      <div class="choice" data-letter="C">"The inner radiation belt, or Van Allen Belt, consists of ionizing radiation in the form of very energetic protons — by-products of collisions between galactic cosmic radiation (GCR) and atoms of Earth's atmosphere."</div>
+      <div class="choice" data-letter="D">"The outer radiation belts contain protons and electrons."</div>
+      <div class="mini-explain"></div>
+    </div>
+    <div class="callout">
+      <div class="callout-title">Note</div>
+      Choice C might feel right at first glance because it starts by describing the belt's protective role — but read all the way to the end of the sentence. It pivots into describing what the belt is <em>made of</em>, not why the magnetic field matters. That shift at the end is exactly what makes it a trap.
+    </div>
+  `,
+  miniQuiz: {
+    key: "vanallen",
+    correct: "A",
+    explain: "The question asks specifically about the <b>magnetic field's</b> importance. Only choice A directly states that the magnetic field (along with the atmosphere) protects life on Earth from radiation. Choices B, C, and D all describe radiation belts or their contents — real details from the passage, but not about the magnetic field's protective function."
+  }
+},
+
+// ---------- SECTION 4: STRUCTURAL QUESTIONS ----------
+{
+  id: 8,
+  section: "Structural Questions",
+  title: "What Is This Sentence Doing?",
+  sub: "Chapter 7 · Function Over Content",
+  body: `
+    <p>Structural questions are partly about content and partly about <em class="term">function</em> — what a sentence is doing in the passage, not just what it says. Use the answer choices themselves as your first clue:</p>
+    <ul>
+      <li>If the choices are packed with specific details from the passage, treat the question like an Evidence-Based one — go find the line.</li>
+      <li>If the choices are general and make little direct reference to the passage, you're looking for <em>function</em>. Focus on the key verb phrase in each choice (<em>explains</em>, <em>emphasizes</em>, <em>illustrates</em>, <em>describes</em>) — that verb tells you what job the answer thinks the sentence is doing.</li>
+    </ul>
+    <p>Try it:</p>
+    <div class="passage-block">
+      While some hail genetically modified organisms (GMOs) as a scientific revolution for food production, others see them as potentially harmful for humans and the environment.
+    </div>
+    <div class="mini-mcq" data-mini="gmo">
+      <div class="q-stem">Which statement best describes how the sentence fits into the overall structure of the excerpt?</div>
+      <div class="choice" data-letter="A">It explains the importance of GMOs.</div>
+      <div class="choice" data-letter="B">It emphasizes the problem of GMOs.</div>
+      <div class="choice" data-letter="C">It illustrates the various attitudes toward GMOs.</div>
+      <div class="choice" data-letter="D">It describes the suffering caused by GMOs.</div>
+      <div class="mini-explain"></div>
+    </div>
+    <p><strong>Four-step method for structural-function questions:</strong></p>
+    <ol>
+      <li>Go back and read the sentences immediately before and after the one in question.</li>
+      <li>Examine the key verb in each answer choice.</li>
+      <li>Eliminate two choices that clearly misdescribe the function.</li>
+      <li>Compare the remaining two and choose whichever more precisely names what the sentence is doing.</li>
+    </ol>
+  `,
+  miniQuiz: {
+    key: "gmo",
+    correct: "C",
+    explain: "The sentence presents <b>two opposing views</b> — \"some hail... others see them as potentially harmful\" — without endorsing either. \"Illustrates the various attitudes\" (C) captures that balance. \"Emphasizes the problem\" (B) and \"describes the suffering\" (D) only capture the negative half; \"explains the importance\" (A) only captures the positive half."
+  }
+},
+
+{
+  id: 9,
+  section: "Structural Questions",
+  title: "Full Worked Example: The Haiti Passage",
+  sub: "Chapter 7 · Putting It All Together",
+  body: `
+    <p>Let's run the complete four-step method on a harder passage.</p>
+    <div class="passage-block">
+      In the summer of last year, major protests erupted in Haiti as the government announced a sharp increase in fuel price; they were forced to do so by an agreement with the International Monetary Fund that ended costly subsidies for petroleum products. After the suspension of the price hike and the prime minister's reluctant resignation, the country has returned to an uneasy calm, as if everyone was waiting for the next match that lights the fuse. For some Americans, these events have confirmed their view of Haiti as a country engaged in a permanent struggle for survival. <b class="hl">However, some have pointed out that every bit of the Haitian struggle is related to the legacy of slavery and capitalism, a legacy in which the United States and its banks are deeply complicit.</b> What happened in Haiti never stayed in Haiti. As this island paradise continues to suffer from foreign exploitation, it is worth confronting the continuing cultural and moral debt we owe to Haiti.
+    </div>
+    <div class="mini-mcq" data-mini="haiti">
+      <div class="q-stem">Which statement best describes how the bolded sentence fits into the overall structure of the paragraph?</div>
+      <div class="choice" data-letter="A">It recommends an approach about handling the situation in Haiti.</div>
+      <div class="choice" data-letter="B">It indicates a continuation of beliefs that the author believes is problematic.</div>
+      <div class="choice" data-letter="C">It highlights a shift in the way ideas about Haiti have been changing as a result of the United States.</div>
+      <div class="choice" data-letter="D">It introduces a contrast between one point of view and another point of view.</div>
+      <div class="mini-explain"></div>
+    </div>
+    <p><strong>Step 1 — read around it.</strong> The sentence before describes one point of view ("some Americans" see Haiti as trapped in permanent struggle). The word <em>However</em> that opens the target sentence is a giant flag: it signals a pivot. The sentence after further elaborates the new idea ("What happened in Haiti never stayed in Haiti").</p>
+    <p><strong>Step 2 — check the verbs.</strong> <em>recommends</em> (A) · <em>indicates a continuation</em> (B) · <em>highlights a shift</em> (C) · <em>introduces a contrast</em> (D).</p>
+    <p><strong>Step 3 — eliminate.</strong> Choice A is out immediately: the author never proposes a policy or approach; he presents two ideas side by side. Choice B is also out: the author doesn't pass explicit judgment on the "some Americans" viewpoint as problematic — he simply juxtaposes it with another.</p>
+    <p><strong>Step 4 — compare the finalists.</strong> B and C both sound plausible, which is exactly why one of them is the trap. C reuses the words <em>United States</em> from later in the passage, but distorts the idea — the sentence isn't about the U.S. actively changing anyone's views; it's presenting a different explanation for Haiti's struggle. D is the better fit: the sentence before gives one explanation, and the "However" sentence gives a contrasting one.</p>
+  `,
+  miniQuiz: {
+    key: "haiti",
+    correct: "D",
+    explain: "The signal word \"However\" plus the fact that the previous sentence and this one present <b>two different explanations</b> for Haiti's struggle — one from \"some Americans,\" one from the deeper legacy of slavery and capitalism — makes D correct. C is a close, tempting distractor because it reuses \"United States,\" but it claims the U.S. is <i>changing</i> ideas, which the text never says."
+  }
+},
+
+];
+
+// ============================================================
+// TEST DATA — 41-question Reading Comprehension Practice Set
+// 11 passages, questions answered/explained by the tutor (Claude)
+// since the source book's exercises did not include an answer key.
+// ============================================================
+
+const PASSAGES = [
+  {
+    id:'p1', title:'Spymasters', byline:'', lines:false,
+    html:`<p>Long before the traditions of Valentine's Day sprang forth, spymasters worldwide used the art of love to obtain secrets from their enemies. Spymasters, similar to spies in many movies, ensnarled their adversaries in a game of love, allure, and lies. One of the best-known spies was Mata Hari, a Dutch agent convicted of spying for the Germans during World War I. She was accused of obtaining her intelligence by tricking prominent French politicians and officers.</p>`
+  },
+  {
+    id:'p2', title:"Earth's Atmosphere", byline:'', lines:false,
+    html:`<p>The Earth's atmosphere is composed of several layers. The lowest layer, the troposphere, extends from the Earth's surface up to about 6 miles or 10 kilometers (km) in altitude. This region of the atmosphere is closest to the Earth. Virtually all human activities occur in the troposphere. Mt. Everest, the tallest mountain on the planet, is only about 5.6 miles (9 km) high. The next layer right above the troposphere is the stratosphere, which continues from 6 miles (10 km) to about 31 miles (50 km). Most commercial airplanes fly in the lower part of the stratosphere, and the temperature increases at higher altitudes.</p>`
+  },
+  {
+    id:'p3', title:'The Fasting Study', byline:'', lines:false,
+    html:`<p>Increasing time between meals made male mice healthier overall, and they lived longer compared to mice who ate more frequently. This showed that health and longevity improved with increased fasting time, regardless of what the mice ate or how many calories they consumed. Scientists randomly divided 300 mice into two diet groups. One group received a diet of higher fat and sugars, while the other did not. Then these two groups were divided into three subgroups. The first subgroup of mice always had access to food. A second subgroup of mice was fed 40 percent less calories per day than the first group. The third subgroup was meal fed, getting a single meal that added up to the exact number of calories as the first subgroup. The findings showed that out of all three subgroups, the calorie-restricted group showed the largest improvement in overall health.</p>`
+  },
+  {
+    id:'p4', title:'Coso Rock Art District', byline:'', lines:false,
+    html:`<p>The Coso Rock Art District, a National Historic Landmark deep in the U.S. Navy's testing station at China Lake, serves as a home to one of America's most important petroglyphic and archeological complexes. The 20,000 images already preserved exceed in number almost all other collections, and the archeological resources remain untouched by human contact. Coso rock art has been acknowledged for its importance because of its stylized representational symbolic arrangements, a system that has interested, as well as confused, both experts and amateurs for some time. Recent research at this site has begun to reveal the ancient history of the people here and the ideas and concepts they recorded into the stone. Its status as a rare source of information of America's endangered cultural history also highlights the value of the remains of America's most important archaeological sites.</p>`
+  },
+  {
+    id:'p5', title:'The Neuroscience of Insight', byline:'', lines:false,
+    html:`<p>While scientific research on insight has existed for some time, powerful tools of neuroscience have only recently been applied to this phenomenon. Tools such as the electroencephalogram (EEG) and functional magnetic resonance imaging (fMRI) have been used to explore the neural mechanisms that underlie creative insights. Examining how insight emerges in the brain is difficult, but scientists developed a way to study insight in the lab. Volunteers were asked to solve dozens of word puzzles while their brains were scanned with EEG or fMRI. One such puzzle was an anagram. In an anagram, a rearrangement of a given set of letters forms a new word: ENLIST = SILENT is an anagram. When the volunteers became aware of the solution to the puzzle, they reported whether the answer came in a flash of insight or through a more deliberate strategy. For puzzles that were solved with insight, the researchers observed a unique pattern of neural activity.</p>`
+  },
+  {
+    id:'p6', title:'Excerpt from a Civil War Narrative', byline:'', lines:false,
+    html:`<p>A tall, well-favored youth, coming from the farther South, boarded the train for Richmond one raw, gusty morning. He carried his left arm stiffly, his face was thin and brown, and his dingy uniform had holes in it, some made by bullets; but his air and manner were happy, as if, escaped from danger and hardships, he rode on his way to pleasure and ease. He sat for a time gazing out of the window at the gray, wintry landscape that fled past, and then, having a youthful zest for new things, looked at those who traveled with him in the car. The company seemed to him, on the whole, to lack novelty and interest, being composed of farmers going to the capital of the Confederacy to sell food; wounded soldiers like himself, bound for the same place in search of cure; and one woman who sat in a corner alone, neither speaking nor spoken to, her whole aspect repelling any rash advance.</p>`
+  },
+  {
+    id:'p7', title:'Father', byline:'', lines:true,
+    html:`<div class="poem-line">My father knows the proper way</div>
+<div class="poem-line">The nation should be run;</div>
+<div class="poem-line">He tells us children every day</div>
+<div class="poem-line">Just what should now be done.</div>
+<div class="poem-line"><span class="ln">(5)</span> He knows the way to fix the trusts,</div>
+<div class="poem-line">He has a simple plan;</div>
+<div class="poem-line">But if the furnace needs repairs,</div>
+<div class="poem-line">We have to hire a man.</div>
+<div class="stanza-break"></div>
+<div class="poem-line">My father, in a day or two</div>
+<div class="poem-line"><span class="ln">(10)</span> Could land big thieves in jail;</div>
+<div class="poem-line">There's nothing that he cannot do,</div>
+<div class="poem-line">He knows no word like "fail."</div>
+<div class="poem-line">"Our confidence" he would restore,</div>
+<div class="poem-line">Of that there is no doubt;</div>
+<div class="poem-line"><span class="ln">(15)</span> But if there is a chair to mend,</div>
+<div class="poem-line">We have to send it out.</div>`
+  },
+  {
+    id:'p8', title:'Bombardment', byline:'', lines:true,
+    html:`<div class="poem-line">The town has opened to the sun.</div>
+<div class="poem-line">Like a flat red lily with a million petals</div>
+<div class="poem-line">She unfolds, she comes undone.</div>
+<div class="poem-line"><span class="ln">(4)</span> A sharp sky brushes upon</div>
+<div class="poem-line"><span class="ln">(5)</span> The myriad glittering chimney-tips</div>
+<div class="poem-line">As she gently exhales to the sun.</div>
+<div class="stanza-break"></div>
+<div class="poem-line">Hurrying creatures run</div>
+<div class="poem-line">Down the labyrinth* of the sinister flower.</div>
+<div class="poem-line">What is it they shun?**</div>
+<div class="stanza-break"></div>
+<div class="poem-line"><span class="ln">(10)</span> A dark bird falls from the sun.</div>
+<div class="poem-line">It curves in a rush to the heart of the vast</div>
+<div class="poem-line">Flower: the day has begun.</div>
+<p style="font-size:12.5px;color:#847c6a;margin-top:18px;font-style:normal;">*labyrinth: a complex maze&nbsp;&nbsp;&nbsp;**shun: avoid; keep one's distance from</p>`
+  },
+  {
+    id:'p9', title:"Haeckel's Trip to South Asia", byline:"adapted from Bernd Brunner's essay, The Public Domain Review", lines:'para',
+    html:`<p><span class="ln">1</span>&nbsp; Ernst Haeckel and his sixteen steamer trunks arrived at the harbor of Colombo "in the glorious light of a cloudless tropical morning" on November 21, 1881, after a four-week journey via Trieste, Suez, Aden, and Bombay. The zoologist had high hopes: during the coming four months in Ceylon—now Sri Lanka—he planned to get to know flora and fauna in "that highest and most marvelous variety of form" which existed on the island. Haeckel's enthusiasm was understandable: he was literally entering the promised land of his naturalist dreams.</p>
+<p><span class="ln">2</span>&nbsp; Admittedly, Ceylon at that time was not defined by dream beaches, a devastating tsunami, or decades of conflict between the country's Sinhalese and the Tamil inhabitants—all topics we commonly associate with Sri Lanka today. In Haeckel's era, the teardrop-shaped island nation off India's southeastern coast embodied the concept of "the tropics." It was a place of paradisiacal plenty bursting with things that were unfamiliar and often brilliantly colored: animals, plants, fruit, spices, and even gemstones. The realm of riches seemed like a dream world from another time. It was also a land of extremes, where the heat and humidity provided fertile conditions for a host of dangers: little-understood diseases that could quickly turn life-threatening; plagues of insects, predatory animals stalking through the thick vegetation, sharks swimming offshore, and torrential downpours.</p>
+<p><span class="ln">3</span>&nbsp; As he later recalled in his book <i>A Visit to Ceylon</i>, Haeckel planned to trade "the restraint of our artificial social life" for an existence "in the midst of the simple children of nature ... forming some conception of that visionary primeval paradise into which the human race was born." After all, he believed that humanity had originated near Ceylon on the hypothetical continent of "Lemuria" in the Indian Ocean. This conviction certainly influenced his decision to travel to Ceylon—along with the fact that his role models, Alexander von Humboldt and Charles Darwin, never made it to that corner of the world.</p>
+<p><span class="ln">4</span>&nbsp; For Haeckel, at the time forty-seven years old and the most important champion of Darwin's theory of evolution on the European continent, the journey to Ceylon represented the fulfillment of a long-held but initially vague desire that took concrete shape over many years. It's clear that he caught his tropical fever early, and that it intensified over decades. But his journey was also motivated by immediate scientific concerns. In the end, he had a range of reasons for traveling to Ceylon: a longing for adventure he had nourished since childhood, scientific ambition, and artistic ambition as well.</p>`
+  },
+  {
+    id:'p10', title:'The Dancing Plague of 1518', byline:"adapted from Ned Pennant-Rea's essay, The Public Domain Review", lines:'para',
+    html:`<p><span class="ln">1</span>&nbsp; On a hastily built stage before the busy horse market of Strasbourg, scores of people dance to pipes, drums, and horns. The July sun beats down upon them as they hop from leg to leg, spin in circles and whoop loudly. From a distance they might be carnival revelers. But closer inspection reveals a more disquieting scene. Their arms are flailing and their bodies are convulsing spasmodically. Ragged clothes and pinched faces are saturated in sweat. Their eyes are glassy, distant. Blood seeps from swollen feet into leather boots and wooden clogs. These are not revelers but "choreomaniacs" entirely possessed by the mania of the dance.</p>
+<p><span class="ln">2</span>&nbsp; In full view of the public, this is the height of the choreomania that tormented Strasbourg for a midsummer month in 1518. Also known as the "dancing plague," it was the most fatal and best documented of the more than ten such contagions which had broken out along the Rhine and Moselle rivers since 1374. Numerous accounts of the bizarre events that unfolded that summer can be found scattered across various contemporary documents and chronicles compiled in the subsequent decades and centuries.</p>
+<p><span class="ln">3</span>&nbsp; The physician and alchemist Paracelsus visited Strasbourg eight years after the plague and became fascinated by its causes. According to his <i>Opus Paramirum</i>, and various chronicles agree, it all started with one woman. Frau Troffea had started dancing on July 14th on the narrow cobbled street outside her half-timbered home. As far as we can tell she had no musical accompaniment but simply "began to dance." Ignoring her husband's pleas to cease, she continued for hours, until the sky turned black and she collapsed in a twitching heap of exhaustion. The next morning she was up again on her swollen feet and dancing before thirst and hunger could register. By the third day, people of a great and growing variety—hawkers, porters, beggars, pilgrims, priests, nuns—were drinking in the ungodly spectacle. The mania possessed Frau Troffea for between four and six days, at which point the frightened authorities intervened by sending her in a wagon thirty miles away to Saverne. But some of those who had witnessed her strange performance had begun to mimic her, and within days more than thirty choreomaniacs were in motion, some so monomaniacally that only death would have the power to intervene.</p>
+<p><span class="ln">4</span>&nbsp; The dancing plague had lasted for over a month, from mid-July to late August or early September. At its height, as many as fifteen people were dying each day. The final toll is unknown but, if such a daily death rate was true, could have been into the hundreds.</p>`
+  },
+  {
+    id:'p11', title:'Excerpt from "The Cask of Amontillado"', byline:'By Edgar Allan Poe', lines:'para',
+    html:`<p><span class="ln">1</span>&nbsp; He had a weak point—this Fortunato—although in other regards he was a man to be respected and even feared. He prided himself on his connoisseurship in wine. Few Italians have the true virtuoso spirit. For the most part their enthusiasm is adopted to suit the time and opportunity—to practise imposture upon the British and Austrian millionaires. In painting and gemmary, Fortunato, like his countrymen, was a quack—but in the matter of old wines he was sincere. In this respect I did not differ from him materially: I was skillful in the Italian vintages myself, and bought largely whenever I could.</p>
+<p><span class="ln">2</span>&nbsp; It was about dusk, one evening during the supreme madness of the carnival season, that I encountered my friend. He accosted me with excessive warmth, for he had been drinking much. The man wore motley. He had on a tight-fitting parti-striped dress, and his head was surmounted by the conical cap and bells. I was so pleased to see him, that I thought I should never have done wringing his hand.</p>
+<p><span class="ln">3</span>&nbsp; I said to him—"My dear Fortunato, you are luckily met. How remarkably well you are looking to-day! But I have received a pipe of what passes for Amontillado, and I have my doubts."</p>
+<p><span class="ln">4</span>&nbsp; "How?" said he. "Amontillado? A pipe? Impossible! And in the middle of the carnival!"</p>
+<p><span class="ln">5</span>&nbsp; "I have my doubts," I replied; "and I was silly enough to pay the full Amontillado price without consulting you in the matter. You were not to be found, and I was fearful of losing a bargain."</p>
+<p><span class="ln">6</span>&nbsp; "Amontillado!"</p>
+<p><span class="ln">7</span>&nbsp; "I have my doubts."</p>
+<p><span class="ln">8</span>&nbsp; "Amontillado!"</p>
+<p><span class="ln">9</span>&nbsp; "And I must satisfy them."</p>
+<p><span class="ln">10</span>&nbsp; "Amontillado!"</p>
+<p><span class="ln">11</span>&nbsp; "As you are engaged, I am on my way to Luchesi. If any one has a critical turn, it is he. He will tell me—"</p>
+<p><span class="ln">12</span>&nbsp; "Luchesi cannot tell Amontillado from Sherry."</p>
+<p><span class="ln">13</span>&nbsp; "And yet some fools will have it that his taste is a match for your own."</p>
+<p><span class="ln">14</span>&nbsp; "Come, let us go."</p>
+<p><span class="ln">15</span>&nbsp; "Whither?"</p>
+<p><span class="ln">16</span>&nbsp; "To your vaults."</p>`
+  }
+];
+
+const QUESTIONS = [
+{ id:1, passageId:'p1', type:'Global', stem:"Which of the following best describes the main goal of spymasters?",
+  choices:[{l:'A',t:'to hire Mata Hari'},{l:'B',t:'to trick their government employees'},{l:'C',t:"to adhere to the traditions of Valentine's Day"},{l:'D',t:'to collect information about their enemies'}],
+  correct:'D',
+  explain:"The passage states spymasters used love and lies <b>\"to obtain secrets from their enemies.\"</b> That's a direct match for choice D. Choice A confuses an example (Mata Hari) with the goal itself. Choice B misplaces the target — spymasters trick enemies, not their own government. Choice C reverses cause and effect: the passage says spymasters existed <i>before</i> Valentine's Day traditions, not that they serve those traditions."
+},
+{ id:2, passageId:'p2', type:'Evidence-Based', stem:'Which of the following is implied by the statement "Virtually all human activities occur in the troposphere"?',
+  choices:[{l:'E',t:'Understanding the troposphere helps us understand all human activities.'},{l:'F',t:'Human activities are destroying the environment.'},{l:'G',t:'Most human activities do not take place in the stratosphere.'},{l:'H',t:'Pollution contributes to the warming of the ozone layer.'}],
+  correct:'G',
+  explain:"If almost all human activity happens in the lowest layer (the troposphere), it logically follows that very little human activity happens in the next layer up, the stratosphere — that's choice G. Choices F and H introduce ideas (environmental destruction, ozone warming) that never appear in the passage. Choice E overreaches: knowing about one layer doesn't mean you understand <i>all</i> human activity."
+},
+{ id:3, passageId:'p2', type:'Global', stem:'What is the primary purpose of this passage?',
+  choices:[{l:'A',t:'to inform the reader of a growing problem in the atmosphere'},{l:'B',t:'to persuade the reader to take action on a continuing problem'},{l:'C',t:"to describe the components of the planet's atmosphere"},{l:'D',t:'to explain the role of humans in the atmosphere'}],
+  correct:'C',
+  explain:'The passage is purely descriptive: it defines the troposphere and stratosphere by altitude, temperature, and typical activity. There is no problem being reported (eliminating A and B) and human activity is mentioned only once, in passing (eliminating D as the primary purpose). Choice C matches the passage\'s actual job: describing atmospheric layers.'
+},
+{ id:4, passageId:'p3', type:'Structural', stem:'Which sentence best shows the primary purpose of this paragraph?',
+  choices:[{l:'E',t:'"Scientists randomly divided 300 mice into two diet groups."'},{l:'F',t:'"The first subgroup of mice always had access to food."'},{l:'G',t:'"The second subgroup of mice was fed 40 percent less calories per day than the first group."'},{l:'H',t:'"The findings showed that out of all three subgroups, the calorie-restricted group showed the largest improvement in overall health."'}],
+  correct:'H',
+  explain:'Choices E, F, and G are all setup — they describe the experimental design, not the point of running the experiment. Choice H is the actual finding the whole paragraph builds toward, making it the sentence that best captures the paragraph\'s purpose.'
+},
+{ id:5, passageId:'p3', type:'Evidence-Based', stem:'Which claim is best supported by the information presented in the paragraph?',
+  choices:[{l:'A',t:'People have a better chance of living longer if they eat like mice.'},{l:'B',t:'A diet of higher fat and sugars can contribute to a healthier life.'},{l:'C',t:'The third subgroup was fed more calories than the second group.'},{l:'D',t:'Too much sugar and calories can lead to weight gain.'}],
+  correct:'C',
+  explain:'The passage states the third subgroup ate a single meal totaling the <i>same</i> calories as the first (unrestricted) subgroup, while the second subgroup ate 40% <i>fewer</i> calories than that same first group. Doing the math, the third subgroup necessarily ate more than the second — a claim directly supported by the numbers given. A overreaches from mice to people; B contradicts the study\'s framing; D is never discussed in the paragraph at all.'
+},
+{ id:6, passageId:'p4', type:'Evidence-Based', stem:'The Coso Rock Art District is particularly significant because it',
+  choices:[{l:'E',t:'hosts a U.S. Navy facility.'},{l:'F',t:'contains a number of archeological remains.'},{l:'G',t:'records the history of endangered wildlife.'},{l:'H',t:'has images inscribed in stone.'}],
+  correct:'H',
+  explain:'The passage\'s entire case for significance rests on the 20,000 preserved petroglyphs — images carved into stone that record the "ideas and concepts" of an otherwise poorly-documented people. Choice H is the only option tied to that specific, irreplaceable record. F is too generic (many sites have "archeological remains" without being uniquely significant), E is incidental geography rather than the reason for significance, and G misreads "endangered cultural history" as "endangered wildlife."'
+},
+{ id:7, passageId:'p4', type:'Global', stem:'Which conclusion is best supported by the paragraph?',
+  choices:[{l:'A',t:'Knowledge of the people from the Coso Rock Art District remains incomplete.'},{l:'B',t:"The U.S. Navy's testing station is involved in the preservation of the archaeological resources."},{l:'C',t:'Coso rock art has been disturbed by the U.S. Navy.'},{l:'D',t:'The Coso Rock Art District is the most important petroglyphic complex in America.'}],
+  correct:'A',
+  explain:'The passage says the symbolic arrangements have "interested, as well as confused" experts, and that research has only just "begun to reveal" the ancient history behind them — both signal incomplete knowledge, supporting A. C is directly contradicted: the resources "remain untouched by human contact." D overstates the text, which says "one of America\'s most important," not "the most important." B is never claimed — the Navy\'s testing station is only mentioned as the site\'s location.'
+},
+{ id:8, passageId:'p5', type:'Evidence-Based', stem:'Which sentence from the passage best shows how technology is important to the study of human insight?',
+  choices:[{l:'E',t:'"Tools such as the electroencephalogram (EEG) and functional magnetic resonance imaging (fMRI) have been used to explore the neural mechanisms that underlie creative insights."'},{l:'F',t:'"Volunteers were asked to solve dozens of word puzzles while their brains were scanned with EEG or fMRI."'},{l:'G',t:'"When the volunteers became aware of the solution to the puzzle, they reported whether the answer came in a flash of insight or through a more deliberate strategy."'},{l:'H',t:'"For puzzles that were solved with insight, the researchers observed a unique pattern of neural activity."'}],
+  correct:'E',
+  explain:'The question asks specifically about <i>technology\'s</i> role. Only E directly names the technologies (EEG, fMRI) and states their function. F, G, and H describe the experiment\'s procedure and results, not the importance of the tools themselves.'
+},
+{ id:9, passageId:'p5', type:'Global', stem:'What did the study of anagrams reveal?',
+  choices:[{l:'A',t:'The EEG does a better job of recording activities in the brain than the fMRI.'},{l:'B',t:'The results revealed an important distinction between insight and strategy.'},{l:'C',t:'Only anagrams can detect a unique pattern of neural activity.'},{l:'D',t:'They revealed that the science of exploring insight in the brain is difficult.'}],
+  correct:'B',
+  explain:'The passage says volunteers reported whether an answer came via "a flash of insight" or "a more deliberate strategy," and that insight-based answers showed a distinct neural pattern — a genuine distinction between the two modes of solving, matching B. A and C introduce comparisons/claims never made about the tools. D describes a challenge mentioned before the study, not a result <i>of</i> it.'
+},
+{ id:10, passageId:'p5', type:'Global', stem:'Based on the passage, what is the most likely reason that scientists can now study insight?',
+  choices:[{l:'E',t:'Scientists could not define insight.'},{l:'F',t:'The appropriate technology did not exist before this time.'},{l:'G',t:'Volunteers in their research study did not produce the right kinds of answers to the anagrams.'},{l:'H',t:'Scientific results from past studies were deliberately misleading.'}],
+  correct:'F',
+  explain:'The passage opens by noting that "powerful tools of neuroscience have only recently been applied to this phenomenon" — implying the tools (not the concept of insight, and not the volunteers) are what changed, supporting F. Nothing in the passage suggests scientists couldn\'t define insight (E), that volunteers gave "wrong" answers (G), or that past research was deceptive (H).'
+},
+{ id:11, passageId:'p6', type:'Structural', stem:'In the paragraph, how do the words "gusty," "stiffly," and "dingy" contribute to the overall meaning of the excerpt?',
+  choices:[{l:'A',t:"They emphasize the main character's resigned attitude about his position in life."},{l:'B',t:'They illustrate the difficulties of living in an urban environment.'},{l:'C',t:'They critique the oppressive nature of traveling on public transportation.'},{l:'D',t:"They illustrate the contrast between the physical world and the character's attitude."}],
+  correct:'D',
+  explain:'These three words paint a harsh, uncomfortable physical picture — a raw wind, a stiff wounded arm, a shabby bullet-riddled uniform — yet the very next clause says his "air and manner were happy." That collision of grim detail with cheerful attitude is a deliberate contrast, matching D. There is no urban setting (B) or public-transportation critique (C) in the text, and "resigned" (A) is the opposite of the youth\'s upbeat mood.'
+},
+{ id:12, passageId:'p6', type:'Evidence-Based', stem:'The phrase "as if, escaped from danger and hardships" in the paragraph shows that the main character',
+  choices:[{l:'E',t:'did not really escape danger and hardships.'},{l:'F',t:'did not really appreciate his good fortune.'},{l:'G',t:'felt that his destination was filled with difficulties.'},{l:'H',t:'enjoyed the fact that he was riding the train.'}],
+  correct:'E',
+  explain:'The words "as if" signal that this is only how the youth\'s manner <i>appears</i> — not necessarily reality. Given his bullet-marked uniform, stiff wounded arm, and destination (Richmond, in search of a cure), the danger and hardships of his ordeal are clearly not fully behind him, matching E. F and H are contradicted by his evident good humor, and G isn\'t supported anywhere in the text.'
+},
+{ id:13, passageId:'p6', type:'Global', stem:"Read this text from the paragraph. These details convey the central idea of the excerpt by showing that the main character",
+  choices:[{l:'A',t:'is gradually changing to conform to the mood of the people in the train.'},{l:'B',t:'fails to consider the problems that others on the train experience every day.'},{l:'C',t:'possesses key differences from his surroundings.'},{l:'D',t:'poses a dangerous threat to himself and the others around him.'}],
+  correct:'C',
+  explain:"The passage repeatedly sets the youth's upbeat, curious energy against a company he finds dull — farmers, other wounded soldiers, and a silent, unapproachable woman. That persistent gap between his mood and theirs is the central contrast of the excerpt, matching C. There's no evidence he's changing to match them (A), ignoring their struggles (B) — he simply finds them uninteresting — or posing any threat (D)."
+},
+{ id:14, passageId:'p6', type:'Structural', stem:'Which statement explains how the sentence best fits into the overall structure of the paragraph?',
+  choices:[{l:'E',t:"It indicates a change in the main character's behavior toward others."},{l:'F',t:"It highlights a shift in the main character's focus of observation."},{l:'G',t:'It introduces a new argument about the importance of observing others.'},{l:'H',t:'It emphasizes the most oppressive aspect of the trip.'}],
+  correct:'F',
+  explain:'The sentence pivots the youth\'s attention from the landscape outside the window ("gazing out of the window") to the people inside the car ("looked at those who traveled with him"). That\'s a shift in what he\'s looking at — his focus of observation — matching F. It is not a change in how he treats anyone (E), it introduces no argument (G), and nothing here is described as oppressive (H).'
+},
+{ id:15, passageId:'p7', type:'Structural', stem:'The repetition of the phrase "We have to" in lines 8 and 16 primarily serves to',
+  choices:[{l:'A',t:"emphasize the father's manly competence."},{l:'B',t:'reinforce the importance of meeting obligations.'},{l:'C',t:'point out an inconsistency.'},{l:'D',t:'illustrate the problems in daily life.'}],
+  correct:'C',
+  explain:'Both times the phrase appears, it undercuts a boast: the father supposedly "knows the way to fix the trusts" and "there\'s nothing that he cannot do," yet a broken furnace or a chair needing repair requires hiring outside help. The repeated "We have to" marks the gap between the father\'s grand claims and his actual household competence — an inconsistency, matching C.'
+},
+{ id:16, passageId:'p7', type:'Evidence-Based', stem:'Which line from the poem best describes the idea that the children do not believe the father?',
+  choices:[{l:'E',t:'"My father knows the proper way" (line 1)'},{l:'F',t:'"He knows the way to fix the trusts" (line 5)'},{l:'G',t:'"There\'s nothing that he cannot do" (line 11)'},{l:'H',t:'"\'Our confidence\' he would restore" (line 13)'}],
+  correct:'G',
+  explain:'"There\'s nothing that he cannot do" is such an obvious exaggeration — especially set right next to his inability to fix a furnace or mend a chair — that it reads as gentle mockery rather than sincere praise. Its hyperbole is the clearest signal of the children\'s skepticism, more so than the milder claims in E, F, or H.'
+},
+{ id:17, passageId:'p8', type:'Structural', stem:'The description in the first stanza (lines 1–3) helps establish the central idea by',
+  choices:[{l:'A',t:'suggesting that much work needs to be completed in the town.'},{l:'B',t:'comparing the sadness of the lily to the incompleteness of the sun.'},{l:'C',t:'proposing a solution to a problem through imagery.'},{l:'D',t:'illustrating the setting for the beginning of the day.'}],
+  correct:'D',
+  explain:'The opening lines describe a town "opened to the sun" like a flower unfolding, setting a time and place — dawn breaking over the town — that the rest of the poem builds on ("the day has begun" in the final line). That\'s establishing setting, matching D. There\'s no unfinished work (A), no sadness (B), and no problem being solved (C) in these lines.'
+},
+{ id:18, passageId:'p8', type:'Evidence-Based', stem:'It can be inferred that the creatures "shun"',
+  choices:[{l:'E',t:'"a flat red lily with a million petals" (line 2)'},{l:'F',t:'"Hurrying creatures" (line 7)'},{l:'G',t:'"A dark bird" (line 10)'},{l:'H',t:'"the day" (line 12)'}],
+  correct:'G',
+  explain:'The question "What is it they shun?" is immediately followed by the image of "a dark bird" falling from the sky and rushing toward the town. Placed right after the question, this bird — an image often read as a warplane in this kind of wartime poem — is what the creatures are fleeing from underground.'
+},
+{ id:19, passageId:'p9', type:'Global', stem:'Read this sentence from paragraph 1. What does the author\'s comment reveal about Haekel\'s motivation for his trip?',
+  choices:[{l:'A',t:"In light of the grand expectations for the trip, Haekel would ultimately fail to match his expectations."},{l:'B',t:"Due to the variety of life that he planned to encounter, Haekel's expectations would ultimately be challenged."},{l:'C',t:'Haekel eagerly anticipated a trip that promised a wealth of knowledge about life on a land well suited for exploration.'},{l:'D',t:'Many zoologists and explorers appreciate the variety of life and will go to extremes to preserve endangered animals.'}],
+  correct:'C',
+  explain:'The quoted sentence describes Haeckel\'s "high hopes" to get to know the island\'s "highest and most marvelous variety of form" — pure eager anticipation of scientific discovery, matching C. Nothing in paragraph 1 suggests his hopes will later be disappointed (A, B), and preservation of endangered animals (D) is never mentioned.'
+},
+{ id:20, passageId:'p9', type:'Evidence-Based', stem:'Which sentence best supports the idea that Haekel\'s Ceylon was markedly different from Ceylon today?',
+  choices:[{l:'E',t:'"Haeckel\'s enthusiasm was understandable: he was literally entering the promised land of his naturalist dreams." (paragraph 1)'},{l:'F',t:'"Admittedly, Ceylon at that time was not defined by dream beaches, a devastating tsunami, or decades of conflict between the country\'s Sinhalese and the Tamil inhabitants ..." (paragraph 2)'},{l:'G',t:'"The realm of riches seemed like a dream world from another time." (paragraph 2)'},{l:'H',t:'"It was also a land of extremes, where the heat and humidity provided fertile conditions for a host of dangers ..." (paragraph 2)'}],
+  correct:'F',
+  explain:'Choice F is the only option that explicitly names things "we commonly associate with Sri Lanka today" (beaches, the tsunami, the Sinhalese-Tamil conflict) and states that Haeckel\'s Ceylon was defined by none of them — a direct then-versus-now contrast. E, G, and H describe Haeckel\'s era on its own terms, without comparing it to the present.'
+},
+{ id:21, passageId:'p9', type:'Structural', stem:'How does this sentence fit into the overall structure of the passage?',
+  choices:[{l:'A',t:'It proposes a novel theory that influenced others to explore Ceylon.'},{l:'B',t:"It presents one of several reasons that factored into Haekel's motivation for the exploration."},{l:'C',t:"It shows Haekel's mistaken belief, which he later revised to more closely conform to the theories of his role models."},{l:'D',t:'It reveals a belief that Haekel used to hypothesize about the original location of the Indian Ocean.'}],
+  correct:'B',
+  explain:'Paragraph 4 later states plainly that Haeckel "had a range of reasons for traveling to Ceylon," and the Lemuria belief described here is explicitly one contributor among several ("This conviction certainly influenced his decision"). That matches B exactly. There is no evidence he revised this belief (C), and D misreads the theory — it is about the origin of humanity, not the location of the Indian Ocean.'
+},
+{ id:22, passageId:'p9', type:'Evidence-Based', stem:'In paragraph 4, the phrase "tropical fever" is used to highlight',
+  choices:[{l:'E',t:'one of the dangers of traveling to Ceylon.'},{l:'F',t:'Haekel\'s enthusiasm for fulfilling a long-awaited desire.'},{l:'G',t:'the recklessness associated with traveling to many different places.'},{l:'H',t:'a problem which Haekel hoped to solve through his research.'},],
+  correct:'F',
+  explain:'"Tropical fever" is used figuratively here, not literally — the surrounding sentence says he "caught" it "early" and it "intensified over decades," describing a long-simmering passion for the tropics finally being realized, which matches F. It is not a literal illness or danger (E), and neither recklessness (G) nor a research problem (H) appears in this context.'
+},
+{ id:23, passageId:'p9', type:'Global', stem:'Paragraph 4 contributes to the development of the central idea of the passage by',
+  choices:[{l:'A',t:'summarizing the key factors that help explain a motivation.'},{l:'B',t:'illustrating the benefits gained from an exploration.'},{l:'C',t:'highlighting the character strengths of a remarkable individual.'},{l:'D',t:'conveying the importance of role models.'}],
+  correct:'A',
+  explain:'Paragraph 4 closes by listing exactly why Haeckel went to Ceylon: "a longing for adventure ... scientific ambition, and artistic ambition as well." That\'s a direct summary of motivating factors, matching A. The paragraph doesn\'t describe outcomes or benefits (B), assess his character in general (C), or return to the role-model idea from paragraph 3 (D).'
+},
+{ id:24, passageId:'p10', type:'Structural', stem:'Read this sentence from paragraph 1. The words "hastily," "busy," and "whoop loudly" in the sentence convey a(n)',
+  choices:[{l:'E',t:'curious sense of serious religious conviction in a ritual.'},{l:'F',t:'foreboding feeling of tension and danger for an unexpected event.'},{l:'G',t:'bustling atmosphere of lively activities.'},{l:'H',t:'acknowledgement of a possibly violent event.'}],
+  correct:'G',
+  explain:'At this point in the paragraph, the scene still looks like ordinary festivity — a busy market, loud whooping, a hastily-built stage — matching the lively, bustling energy of G. The unsettling truth ("closer inspection reveals a more disquieting scene") is only revealed in the next sentence, so foreboding (F) and violence (H) haven\'t been introduced yet, and nothing suggests religious ritual (E).'
+},
+{ id:25, passageId:'p10', type:'Evidence-Based', stem:'Which excerpt from the passage supports the idea that the dancing plague of 1518 was particularly notable for its effects?',
+  choices:[{l:'A',t:'"But closer inspection reveals a more disquieting scene." (paragraph 1)'},{l:'B',t:'"... it was the most fatal and best documented of the more than ten such contagions ..." (paragraph 2)'},{l:'C',t:'"The mania possessed Frau Troffea for between four and six days, at which point the frightened authorities intervened by sending her in a wagon thirty miles away to Saverne." (paragraph 3)'},{l:'D',t:'"The dancing plague had lasted for over a month, from mid-July to late August or early September." (paragraph 4)'}],
+  correct:'B',
+  explain:'Choice B directly states the plague was "the most fatal" of over ten similar outbreaks — an explicit claim about its severity relative to others, which is exactly what "notable for its effects" is asking about. A describes atmosphere, C is a detail about one individual, and D is a fact about duration, not effect.'
+},
+{ id:26, passageId:'p10', type:'Global', stem:'What is most likely the reason the author mentions the "dancing plague" in paragraph 2?',
+  choices:[{l:'E',t:'to suggest that it was the only event of its kind ever documented in history'},{l:'F',t:'to contrast this event with the legends surrounding its history'},{l:'G',t:'to place it in context with other similar phenomena'},{l:'H',t:'to argue for the importance of using history in analyzing unusual events'}],
+  correct:'G',
+  explain:'Paragraph 2 situates the 1518 outbreak among "more than ten such contagions" along the Rhine and Moselle since 1374 — explicitly locating this event within a broader pattern, matching G. This directly contradicts E (it was not the only one), and neither legend-contrast (F) nor a methodological argument (H) appears in the paragraph.'
+},
+{ id:27, passageId:'p10', type:'Structural', stem:'How does paragraph 3 contribute to the passage?',
+  choices:[{l:'A',t:'It presents a number of theories that explain the cause of the event.'},{l:'B',t:'It shows how people of the 1500s participated in social activities.'},{l:'C',t:'It emphasizes the importance of dancing to European cultures.'},{l:'D',t:'It provides a narrative account of the event.'}],
+  correct:'D',
+  explain:'Paragraph 3 tells the story chronologically — Frau Troffea starts dancing, continues for days, others join, authorities intervene — a clear narrative structure, matching D. It reports Paracelsus\'s account rather than debating multiple causal theories (A), and it isn\'t framing dancing as a normal social activity (B) or a cultural value (C) — the tone throughout is alarmed, not celebratory.'
+},
+{ id:28, passageId:'p10', type:'Evidence-Based', stem:'The dancing plague was most likely started by',
+  choices:[{l:'E',t:'the busy market.'},{l:'F',t:'the midsummer months of 1518.'},{l:'G',t:'Paracelus.'},{l:'H',t:'Frau Troffea.'}],
+  correct:'H',
+  explain:'The passage states plainly, "it all started with one woman. Frau Troffea had started dancing on July 14th." Paracelsus (G) only studied the event eight years later; the market (E) and the season (F) are setting details, not causes.'
+},
+{ id:29, passageId:'p10', type:'Evidence-Based', stem:'Which of the following is implied by the phrase "if such a daily death rate was true"? (paragraph 4)',
+  choices:[{l:'A',t:'Less than a hundred people must have died from the plague.'},{l:'B',t:'Daily death rates are usually unreliable.'},{l:'C',t:'The deaths from the dancing plague are in fact untrue.'},{l:'D',t:'The actual number of people affected by the plague remains undetermined.'}],
+  correct:'D',
+  explain:'The passage hedges with "if" and immediately follows with "The final toll is unknown but ... could have been into the hundreds" — language that signals genuine uncertainty about the real death count, matching D. A misreads the conditional as a firm ceiling; B and C both overstate the doubt into a general or absolute claim the passage never makes.'
+},
+{ id:30, passageId:'p10', type:'Global', stem:'With which statement would the author most likely agree?',
+  choices:[{l:'E',t:'One of the ways to stop dancing was through death.'},{l:'F',t:'Choreomania was the most devastating plague of Europe in the 16th century.'},{l:'G',t:'Paracelsus was an important figure who helped stop the plague.'},{l:'H',t:'Frau Troffea began the dance to aggravate her husband Herr Troffea.'}],
+  correct:'E',
+  explain:'The passage states directly that some choreomaniacs danced "so monomaniacally that only death would have the power to intervene" — supporting E. F overgeneralizes beyond the Rhine/Moselle region the passage actually discusses; G misdescribes Paracelsus, who studied the plague eight years after it ended rather than stopping it; and H is never suggested — the text says she ignored her husband\'s pleas, not that she danced to spite him.'
+},
+{ id:31, passageId:'p11', type:'Evidence-Based', stem:'What is Fortunato\'s "weak point" (line 1)?',
+  choices:[{l:'A',t:'fear that he commands over experts'},{l:'B',t:'physical power over his enemies'},{l:'C',t:'pride in his accomplishments'},{l:'D',t:'confidence in his knowledge'}],
+  correct:'D',
+  explain:'Line 1 specifies the weak point precisely: Fortunato "prided himself on his connoisseurship in wine" and was "sincere" in "the matter of old wines." That\'s confidence in a specific body of knowledge, matching D. C is too broad and untethered to the actual subject (wine expertise) the narrator goes on to exploit throughout the story.'
+},
+{ id:32, passageId:'p11', type:'Structural', stem:'Which sentence from paragraph 1 best shows that the narrator shares some of Fortunato\'s qualities?',
+  choices:[{l:'E',t:'"He had a weak point—this Fortunato—although in other regards he was a man to be respected and even feared."'},{l:'F',t:'"For the most part their enthusiasm is adopted to suit the time and opportunity"'},{l:'G',t:'"In painting and gemmary, Fortunato, like his countrymen, was a quack"'},{l:'H',t:'"in the matter of old wines he was sincere."'}],
+  correct:'H',
+  explain:'This line sets up the direct comparison that follows immediately after it: "In this respect I did not differ from him materially: I was skillful in the Italian vintages myself." That "respect" refers back to being sincere/skilled about old wines — the one quality narrator and Fortunato genuinely share.'
+},
+{ id:33, passageId:'p11', type:'Evidence-Based', stem:'In paragraph 1, the word "skillful" characterizes the narrator as',
+  choices:[{l:'A',t:'clever.'},{l:'B',t:'knowledgeable.'},{l:'C',t:'sneaky.'},{l:'D',t:'agile.'}],
+  correct:'B',
+  explain:'"Skillful in the Italian vintages" describes expertise about wine — genuine knowledge, matching B. The word doesn\'t carry the deceptive connotation of "sneaky" (C) at this point in the story, nor a physical sense like "agile" (D); "clever" (A) is close but less precise than "knowledgeable" for a claim specifically about wine expertise.'
+},
+{ id:34, passageId:'p11', type:'Evidence-Based', stem:'Read this sentence from paragraph 2. Fortunato\'s attitude toward the narrator can best be described as',
+  choices:[{l:'E',t:'angry.'},{l:'F',t:'hostile.'},{l:'G',t:'friendly.'},{l:'H',t:'suspicious.'}],
+  correct:'G',
+  explain:'"Excessive warmth" describes an overly enthusiastic, friendly greeting (heightened by drink), not anger or hostility. Choice G is the only option consistent with an "accosted ... with warmth" greeting between friends at a carnival.'
+},
+{ id:35, passageId:'p11', type:'Evidence-Based', stem:'Which of the following best describes the "Amontillado"?',
+  choices:[{l:'A',t:'a carnival'},{l:'B',t:'a vault'},{l:'C',t:'a wine'},{l:'D',t:'an enemy'}],
+  correct:'C',
+  explain:'Amontillado is referred to throughout as a "pipe" (a wine cask) that the narrator claims to have purchased, and Fortunato is asked to verify its authenticity as a wine expert — it is simply a type of sherry wine, matching C.'
+},
+{ id:36, passageId:'p11', type:'Structural', stem:'In paragraph 4, what does Fortunato\'s reference to the "carnival" primarily serve to express?',
+  choices:[{l:'E',t:"glee over the narrator's gullibility"},{l:'F',t:"disappointment in the narrator's clothing"},{l:'G',t:"disgust at the narrator's presence"},{l:'H',t:'shock at an unexpected revelation'}],
+  correct:'H',
+  explain:'"Impossible! And in the middle of the carnival!" is an exclamation of surprise that a real shipment of Amontillado could have arrived and been sold during the chaos of carnival season — genuine astonishment at unexpected news, matching H.'
+},
+{ id:37, passageId:'p11', type:'Global', stem:'Read this sentence from paragraph 5. How does this contribute to the development of the plot?',
+  choices:[{l:'A',t:"It is intended to express the narrator's regret over Fortnuato's excessive emotions."},{l:'B',t:"It is intended to express the narrator's concern over a recent acquisition."},{l:'C',t:"It is intended to express the narrator's opinions about the carnival."},{l:'D',t:"It is intended to express the narrator's disgust in Fortunato's choice of clothing."}],
+  correct:'B',
+  explain:'The narrator\'s repeated "doubts" about the wine\'s authenticity are the entire hook of the plot — they are what draw Fortunato, proud of his expertise, into offering to verify the wine himself, setting the rest of the story in motion. That matches B; A, C, and D all describe things the narrator never actually voices.'
+},
+{ id:38, passageId:'p11', type:'Structural', stem:'The repetition of the word "Amontillado" serves primarily to',
+  choices:[{l:'E',t:"emphasize Fortunato's surprised disbelief."},{l:'F',t:"hint at the narrator's embarrassment."},{l:'G',t:'express the urgency of the issue.'},{l:'H',t:"highlight Fortunato's growing aggravation."}],
+  correct:'G',
+  explain:'Each exclamatory repetition of "Amontillado!" comes paired with Fortunato pressing to act immediately, culminating in "Come, let us go" — the repetition tracks his mounting urgency to settle the question of the wine\'s authenticity right away, matching G rather than aggravation (H) or disbelief (E), which the surrounding dialogue does not support.'
+},
+{ id:39, passageId:'p11', type:'Evidence-Based', stem:'In paragraph 12, Fortunato claims that Luchesi',
+  choices:[{l:'A',t:'lacks the ability to help the narrator.'},{l:'B',t:'has little respect for learning.'},{l:'C',t:'appreciates Sherry more than Amontillado.'},{l:'D',t:'is critical of the narrator.'}],
+  correct:'A',
+  explain:'"Luchesi cannot tell Amontillado from Sherry" means Luchesi lacks the palate to authenticate the wine — precisely the ability the narrator supposedly needs, matching A. Choices B, C, and D are not supported by this line.'
+},
+{ id:40, passageId:'p11', type:'Evidence-Based', stem:'In paragraph 13, the narrator claims that the "fools"',
+  choices:[{l:'E',t:"equate Fortunato's abilities with those of Luchesi."},{l:'F',t:'prefer the taste of Sherry to Amontillado.'},{l:'G',t:'confuse the identity of Fortunato with Luchesi.'},{l:'H',t:'are disgusted with Fortunato.'}],
+  correct:'E',
+  explain:'"Some fools will have it that his [Luchesi\'s] taste is a match for your own [Fortunato\'s]" means these people rank the two men\'s wine palates as equal — matching E. This flattering provocation is exactly what spurs the proud Fortunato to insist on proving his superior taste himself.'
+},
+{ id:41, passageId:'p11', type:'Evidence-Based', stem:'In paragraph 16, the "vaults" belong to',
+  choices:[{l:'A',t:'Fortunato.'},{l:'B',t:'Luchesi.'},{l:'C',t:'the narrator.'},{l:'D',t:'Sherry.'}],
+  correct:'C',
+  explain:'Fortunato is the one replying "To your vaults" — speaking to the narrator — so "your" refers to the narrator\'s own vaults, where the wine (and, as the full story reveals, Fortunato\'s fate) awaits. Matching C.'
+}
+];
+
+// ============================================================
+// APP LOGIC — navigation, lesson pager, test engine, report
+// ============================================================
+(function(){
+  "use strict";
+
+  // ---------- VIEW SWITCHING ----------
+  const views = document.querySelectorAll('.view');
+  const tabs = document.querySelectorAll('.nav-tab');
+  function showView(name){
+    views.forEach(v=>v.classList.toggle('active', v.id === 'view-'+name));
+    tabs.forEach(t=>t.classList.toggle('active', t.dataset.view === name));
+    window.scrollTo(0,0);
+  }
+  tabs.forEach(t=> t.addEventListener('click', ()=> showView(t.dataset.view)));
+  document.querySelectorAll('[data-goto]').forEach(el=>{
+    el.addEventListener('click', ()=> showView(el.dataset.goto));
+  });
+
+  // ============================================================
+  // LESSON MODE
+  // ============================================================
+  let lessonIndex = 0;
+  const tocEl = document.getElementById('lessonToc');
+  const scrollEl = document.getElementById('lessonScroll');
+  const progressFill = document.getElementById('lessonProgressFill');
+  const btnPrev = document.getElementById('lessonPrev');
+  const btnNext = document.getElementById('lessonNext');
+
+  function buildToc(){
+    let html = '';
+    let lastSection = null;
+    LESSONS.forEach((l, i)=>{
+      if(l.section !== lastSection){
+        html += `<div class="toc-section-label">${l.section}</div>`;
+        lastSection = l.section;
+      }
+      html += `<div class="toc-item" data-idx="${i}">
+                 <span class="toc-num">${String(i+1).padStart(2,'0')}</span>
+                 <span>${l.title}</span>
+               </div>`;
+    });
+    tocEl.innerHTML = html;
+    tocEl.querySelectorAll('.toc-item').forEach(item=>{
+      item.addEventListener('click', ()=> renderLesson(parseInt(item.dataset.idx,10)));
+    });
+  }
+
+  function renderLesson(i){
+    lessonIndex = Math.max(0, Math.min(LESSONS.length-1, i));
+    const l = LESSONS[lessonIndex];
+    scrollEl.innerHTML = `
+      <div class="lesson-crumb">${l.section}</div>
+      <h1 class="lesson-heading">${l.title}</h1>
+      <p class="lesson-sub">${l.sub}</p>
+      <div class="lesson-body">${l.body}</div>
+    `;
+    tocEl.querySelectorAll('.toc-item').forEach(item=>{
+      item.classList.toggle('active', parseInt(item.dataset.idx,10) === lessonIndex);
+    });
+    progressFill.style.width = ((lessonIndex+1)/LESSONS.length*100)+'%';
+    btnPrev.disabled = lessonIndex === 0;
+    btnNext.textContent = lessonIndex === LESSONS.length-1 ? 'Go to Practice Test →' : 'Next →';
+
+    // wire up mini-quiz if present
+    if(l.miniQuiz){
+      const box = scrollEl.querySelector(`.mini-mcq[data-mini="${l.miniQuiz.key}"]`);
+      if(box){
+        const explainBox = box.querySelector('.mini-explain');
+        const choiceEls = box.querySelectorAll('.choice');
+        choiceEls.forEach(c=>{
+          c.classList.add('mini-choice');
+          const letter = c.dataset.letter;
+          c.innerHTML = `<span class="letter">${letter}</span><span>${c.innerHTML}</span>`;
+          c.addEventListener('click', ()=>{
+            if(box.dataset.answered) return;
+            box.dataset.answered = "1";
+            choiceEls.forEach(cc=>{
+              cc.classList.add('picked');
+              if(cc.dataset.letter === l.miniQuiz.correct){
+                cc.classList.add('correct-reveal');
+              } else if(cc === c){
+                cc.classList.add('wrong-reveal');
+              }
+            });
+            explainBox.innerHTML = `<b>Correct answer: ${l.miniQuiz.correct}.</b> ${l.miniQuiz.explain}`;
+            explainBox.classList.add('show');
+          });
+        });
+      }
+    }
+    scrollEl.scrollTop = 0;
+    document.querySelector('.lesson-main').scrollTop = 0;
+  }
+
+  btnPrev.addEventListener('click', ()=> renderLesson(lessonIndex-1));
+  btnNext.addEventListener('click', ()=>{
+    if(lessonIndex === LESSONS.length-1){ showView('test'); }
+    else renderLesson(lessonIndex+1);
+  });
+
+  buildToc();
+  renderLesson(0);
+
+  // ============================================================
+  // TEST MODE
+  // ============================================================
+  // Build ordered question list, grouped by passage (in PASSAGES order)
+  const orderedQuestions = [];
+  PASSAGES.forEach(p=>{
+    QUESTIONS.filter(q=>q.passageId===p.id).forEach(q=> orderedQuestions.push(q));
+  });
+
+  const state = {
+    current: 0,
+    answers: {},       // qid -> letter
+    flagged: {},        // qid -> bool
+    startTime: null,
+    timerHandle: null
+  };
+
+  const testPassagePane = document.getElementById('testPassagePane');
+  const testQuestionPane = document.getElementById('testQuestionPane');
+  const testQCount = document.getElementById('testQCount');
+  const testTimer = document.getElementById('testTimer');
+  const testProgressStrip = document.getElementById('testProgressStrip');
+  const testJump = document.getElementById('testJump');
+  const testPrevBtn = document.getElementById('testPrev');
+  const testNextBtn = document.getElementById('testNext');
+
+  function buildProgressStrip(){
+    testProgressStrip.innerHTML = orderedQuestions.map((q,i)=>
+      `<div class="seg" data-i="${i}"></div>`).join('');
+  }
+  function buildJumpDots(){
+    testJump.innerHTML = orderedQuestions.map((q,i)=>
+      `<div class="jump-dot" data-i="${i}">${i+1}</div>`).join('');
+    testJump.querySelectorAll('.jump-dot').forEach(d=>{
+      d.addEventListener('click', ()=> renderQuestion(parseInt(d.dataset.i,10)));
+    });
+  }
+
+  function renderPassage(passage){
+    const linesClass = passage.lines === true || passage.lines === 'para' ? '' : '';
+    let cls = 'test-passage-pane';
+    if(passage.lines === true) cls += ' poem';
+    testPassagePane.className = cls;
+    testPassagePane.innerHTML = `
+      <div class="p-title">Passage</div>
+      <div class="p-heading">${passage.title}</div>
+      ${passage.byline ? `<div class="p-byline">${passage.byline}</div>` : ''}
+      ${passage.html}
+    `;
+    testPassagePane.scrollTop = 0;
+  }
+
+  let lastPassageId = null;
+
+  function renderQuestion(i){
+    state.current = Math.max(0, Math.min(orderedQuestions.length-1, i));
+    const q = orderedQuestions[state.current];
+    const passage = PASSAGES.find(p=>p.id===q.passageId);
+
+    if(passage.id !== lastPassageId){
+      renderPassage(passage);
+      lastPassageId = passage.id;
+    }
+
+    const selected = state.answers[q.id];
+
+    testQCount.textContent = `Question ${state.current+1} of ${orderedQuestions.length}`;
+
+    testQuestionPane.innerHTML = `
+      <div class="q-header">
+        <div class="q-number-badge">${state.current+1}</div>
+        <div class="q-type-tag">${q.type}</div>
+      </div>
+      <div class="q-stem-main">${q.stem}</div>
+      <div class="q-choices">
+        ${q.choices.map(c=>`
+          <div class="q-choice ${selected===c.l?'selected':''}" data-letter="${c.l}">
+            <div class="letter-box">${c.l}</div>
+            <div>${c.t}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    testQuestionPane.querySelectorAll('.q-choice').forEach(el=>{
+      el.addEventListener('click', ()=>{
+        state.answers[q.id] = el.dataset.letter;
+        renderQuestion(state.current); // re-render to show selection + update dots
+      });
+    });
+
+    // progress strip + jump dots
+    testProgressStrip.querySelectorAll('.seg').forEach((seg,idx)=>{
+      seg.classList.toggle('current', idx===state.current);
+      seg.classList.toggle('done', state.answers[orderedQuestions[idx].id] !== undefined);
+    });
+    testJump.querySelectorAll('.jump-dot').forEach((d,idx)=>{
+      d.classList.toggle('current', idx===state.current);
+      d.classList.toggle('answered', state.answers[orderedQuestions[idx].id] !== undefined);
+    });
+
+    testPrevBtn.disabled = state.current === 0;
+    testNextBtn.textContent = state.current === orderedQuestions.length-1 ? 'Submit Test →' : 'Next →';
+    testQuestionPane.scrollTop = 0;
+  }
+
+  testPrevBtn.addEventListener('click', ()=> renderQuestion(state.current-1));
+  testNextBtn.addEventListener('click', ()=>{
+    if(state.current === orderedQuestions.length-1){
+      submitTest();
+    } else {
+      renderQuestion(state.current+1);
+    }
+  });
+
+  function startTimer(){
+    state.startTime = Date.now();
+    if(state.timerHandle) clearInterval(state.timerHandle);
+    state.timerHandle = setInterval(()=>{
+      const elapsed = Math.floor((Date.now()-state.startTime)/1000);
+      const mm = String(Math.floor(elapsed/60)).padStart(2,'0');
+      const ss = String(elapsed%60).padStart(2,'0');
+      testTimer.textContent = `${mm}:${ss}`;
+    }, 1000);
+  }
+
+  // initialize test view once
+  buildProgressStrip();
+  buildJumpDots();
+  renderQuestion(0);
+  startTimer();
+
+  // re-trigger timer/reset whenever user navigates into test tab fresh (only start once)
+  document.querySelector('.nav-tab[data-view="test"]').addEventListener('click', ()=>{
+    if(!state.startTime) startTimer();
+  });
+  document.querySelector('.home-card[data-goto="test"]').addEventListener('click', ()=>{
+    if(!state.startTime) startTimer();
+  });
+
+  // ============================================================
+  // SUBMIT + REPORT
+  // ============================================================
+  function submitTest(){
+    if(state.timerHandle) clearInterval(state.timerHandle);
+    const totalTime = state.startTime ? Math.floor((Date.now()-state.startTime)/1000) : 0;
+
+    let correctCount = 0, incorrectCount = 0, skippedCount = 0;
+    const catStats = {}; // type -> {correct, total}
+
+    const results = orderedQuestions.map(q=>{
+      const given = state.answers[q.id];
+      const isCorrect = given === q.correct;
+      const isSkipped = given === undefined;
+      if(isSkipped) skippedCount++;
+      else if(isCorrect) correctCount++;
+      else incorrectCount++;
+
+      if(!catStats[q.type]) catStats[q.type] = {correct:0, total:0};
+      catStats[q.type].total++;
+      if(isCorrect) catStats[q.type].correct++;
+
+      return {q, given, isCorrect, isSkipped};
+    });
+
+    renderReport(results, correctCount, incorrectCount, skippedCount, catStats, totalTime);
+    showView('report');
+  }
+
+  function fmtTime(sec){
+    const mm = Math.floor(sec/60), ss = sec%60;
+    return `${mm}m ${String(ss).padStart(2,'0')}s`;
+  }
+
+  function scoreRingSVG(pct){
+    const r = 52, c = 2*Math.PI*r;
+    const offset = c * (1 - pct/100);
+    const color = pct>=80 ? '#7fbfa0' : pct>=60 ? '#d9c07a' : '#e2a08a';
+    return `<svg width="120" height="120">
+      <circle cx="60" cy="60" r="${r}" stroke="#2a3441" stroke-width="10" fill="none"></circle>
+      <circle cx="60" cy="60" r="${r}" stroke="${color}" stroke-width="10" fill="none"
+        stroke-dasharray="${c}" stroke-dashoffset="${offset}" stroke-linecap="round"></circle>
+    </svg>`;
+  }
+
+  function renderReport(results, correct, incorrect, skipped, catStats, totalTime){
+    const total = results.length;
+    const pct = Math.round((correct/total)*100);
+
+    let headline = "Strong work.";
+    let sub = "You're reading with real precision.";
+    if(pct < 50){ headline = "A solid start."; sub = "Revisit the study guide, then try the missed questions again."; }
+    else if(pct < 75){ headline = "Good progress."; sub = "A few patterns in your errors are worth a second look below."; }
+    else if(pct < 90){ headline = "Very strong."; sub = "You're close — check the review for the last few gaps."; }
+    else { headline = "Excellent."; sub = "Near-mastery performance across all three question types."; }
+
+    const catOrder = ['Global','Evidence-Based','Structural'];
+    const catCards = catOrder.map(cat=>{
+      const s = catStats[cat] || {correct:0,total:0};
+      const p = s.total ? Math.round((s.correct/s.total)*100) : 0;
+      return `
+        <div class="cat-card">
+          <div class="cat-name">${cat}</div>
+          <div class="cat-frac">${s.correct} / ${s.total}</div>
+          <div class="cat-bar-track"><div class="cat-bar-fill" style="width:${p}%"></div></div>
+        </div>`;
+    }).join('');
+
+    const missed = results.filter(r=>!r.isCorrect);
+    const reviewItems = results.map((r,idx)=>{
+      const q = r.q;
+      const statusClass = r.isSkipped ? 'skipped' : (r.isCorrect ? 'correct' : 'incorrect');
+      const statusLabel = r.isSkipped ? 'Skipped' : (r.isCorrect ? 'Correct' : 'Incorrect');
+      const choiceRows = q.choices.map(c=>{
+        let cls = '';
+        if(c.l === q.correct) cls = 'correct-answer';
+        else if(c.l === r.given && !r.isCorrect) cls = 'your-wrong';
+        return `<div class="review-choice-row ${cls}"><span class="l">${c.l}</span><span>${c.t}${c.l===q.correct?' — correct answer':''}${(c.l===r.given && !r.isCorrect)?' — your answer':''}</span></div>`;
+      }).join('');
+      return `
+        <div class="review-item" data-status="${statusClass}">
+          <div class="review-item-head" data-idx="${idx}">
+            <div class="rq-num">${idx+1}</div>
+            <div class="rq-stem">${q.stem.replace(/<[^>]+>/g,'').slice(0,90)}${q.stem.length>90?'…':''}</div>
+            <div class="status-pill ${statusClass}">${statusLabel}</div>
+          </div>
+          <div class="review-item-body">
+            ${choiceRows}
+            <div class="review-explain"><b>Why:</b> ${q.explain}</div>
+          </div>
+        </div>`;
+    }).join('');
+
+    document.getElementById('reportWrap').innerHTML = `
+      <div class="report-score-card">
+        <div class="score-ring">${scoreRingSVG(pct)}<b>${pct}%</b><span>Score</span></div>
+        <div class="report-headline">
+          <h2>${headline}</h2>
+          <p>${sub}</p>
+          <div class="report-meta">
+            <div><b>${correct}</b><span>Correct</span></div>
+            <div><b>${incorrect}</b><span>Incorrect</span></div>
+            <div><b>${skipped}</b><span>Skipped</span></div>
+            <div><b>${fmtTime(totalTime)}</b><span>Time</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-breakdown">${catCards}</div>
+
+      <div class="review-section">
+        <h3>Answer Review</h3>
+        <div class="rs-sub">${missed.length} of ${total} questions need another look — click any question to see the correct answer and explanation.</div>
+        <div id="filterRow" style="display:flex;gap:8px;margin-bottom:18px;">
+          <button class="nav-btn secondary" data-filter="all" style="padding:7px 14px;font-size:12.5px;">All (${total})</button>
+          <button class="nav-btn secondary" data-filter="incorrect" style="padding:7px 14px;font-size:12.5px;">Missed (${incorrect})</button>
+          <button class="nav-btn secondary" data-filter="skipped" style="padding:7px 14px;font-size:12.5px;">Skipped (${skipped})</button>
+        </div>
+        <div id="reviewList">${reviewItems}</div>
+      </div>
+
+      <div class="report-actions">
+        <button class="nav-btn" id="retakeBtn">Retake Test</button>
+        <button class="nav-btn secondary" id="reviewLessonBtn">Back to Study Guide</button>
+      </div>
+    `;
+
+    document.querySelectorAll('.review-item-head').forEach(h=>{
+      h.addEventListener('click', ()=>{
+        h.parentElement.querySelector('.review-item-body').classList.toggle('open');
+      });
+    });
+
+    document.querySelectorAll('#filterRow button').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const f = btn.dataset.filter;
+        document.querySelectorAll('.review-item').forEach(item=>{
+          item.style.display = (f==='all' || item.dataset.status===f) ? '' : 'none';
+        });
+      });
+    });
+
+    document.getElementById('retakeBtn').addEventListener('click', ()=>{
+      state.current = 0; state.answers = {}; state.flagged = {}; lastPassageId = null;
+      renderQuestion(0);
+      startTimer();
+      showView('test');
+    });
+    document.getElementById('reviewLessonBtn').addEventListener('click', ()=>{
+      renderLesson(0);
+      showView('lesson');
+    });
+  }
+
+})();
+
+</script>
+</body>
+</html>
